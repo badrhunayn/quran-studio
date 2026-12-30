@@ -1,0 +1,2968 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>استوديو تلاوة القرآن - رابط عام</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Scheherazade+New:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f3e8;
+        --surface: #fffdf6;
+        --surface-alt: #e9f0e4;
+        --text: #12261e;
+        --dim: #5d6f63;
+        --border: #ddd5bc;
+        --accent: #0b3d2e;
+        --accent-soft: #14532d;
+        --on-accent: #f7f3e8;
+        --gold: #c9a227;
+        --gold-soft: #e8d48a;
+        --danger: #b42318;
+        --radius: 16px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #081f18;
+          --surface: #0e2c22;
+          --surface-alt: #123528;
+          --text: #f0ead6;
+          --dim: #a8b8a6;
+          --border: #1f4a39;
+          --accent: #c9a227;
+          --accent-soft: #e8d48a;
+          --on-accent: #12261e;
+          --gold: #d9b64a;
+          --gold-soft: #8a6d1a;
+          --danger: #ff8a7a;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      button { font: inherit; cursor: pointer; color: inherit; background: none; border: none; }
+      button:disabled { cursor: default; }
+      input { font: inherit; color: inherit; }
+      .font-quran { font-family: "Scheherazade New", "Amiri", "Traditional Arabic", serif; }
+      .icon { width: 20px; height: 20px; flex-shrink: 0; }
+      .icon-lg { width: 24px; height: 24px; }
+      .icon-sm { width: 16px; height: 16px; }
+      .gold { color: var(--gold); }
+      .dim { color: var(--dim); }
+      .danger { color: var(--danger); }
+      .hidden { display: none !important; }
+
+      .star-lattice {
+        background-color: #0b3d2e;
+        background-image:
+          radial-gradient(circle at 50% 50%, transparent 58%, rgb(201 162 39 / 0.34) 59%, transparent 62%),
+          linear-gradient(45deg, transparent 46%, rgb(201 162 39 / 0.22) 47%, rgb(201 162 39 / 0.22) 53%, transparent 54%),
+          linear-gradient(-45deg, transparent 46%, rgb(201 162 39 / 0.22) 47%, rgb(201 162 39 / 0.22) 53%, transparent 54%);
+        background-size: 44px 44px;
+        padding: 28px 16px;
+        text-align: center;
+      }
+      .basmala { margin: 0; font-size: 34px; line-height: 1.7; color: #e8d48a; }
+      @media (min-width: 640px) { .basmala { font-size: 40px; } }
+      .header-sub { margin: 8px auto 0; max-width: 480px; font-size: 14px; line-height: 24px; color: #d8e4d2; }
+      main { margin: 0 auto; width: 100%; max-width: 768px; padding: 0 16px 128px; }
+
+      .card {
+        margin-top: 20px; border: 1px solid var(--border); border-radius: 24px;
+        background: var(--surface); padding: 20px 16px; box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+        scroll-margin-top: 16px;
+      }
+      .notice {
+        margin-top: 16px; display: flex; align-items: flex-start; gap: 8px;
+        border: 1px solid var(--border); border-radius: 16px; background: var(--surface);
+        padding: 12px 16px; font-size: 14px; line-height: 24px;
+      }
+      .notice p { flex: 1; margin: 0; }
+      .icon-btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 44px; height: 44px; border-radius: 999px; flex-shrink: 0;
+      }
+      .tip {
+        margin-top: 20px; display: flex; align-items: flex-start; gap: 12px;
+        border-radius: 16px; background: var(--surface-alt); padding: 12px 16px;
+      }
+      .tip p { margin: 0; font-size: 14px; line-height: 28px; }
+
+      .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .row-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+      h2.title { display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 700; margin: 0; }
+      h3.title { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; margin: 0; }
+      .small { font-size: 14px; }
+      .tiny { font-size: 12px; line-height: 20px; }
+
+      .pill-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 44px; border-radius: 999px; padding: 8px 16px; font-weight: 600;
+        border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      }
+      .pill-btn.gold-border { border-color: var(--gold); color: var(--accent); }
+      .pill-btn.primary { background: #0b3d2e; color: #f7f3e8; border-color: #0b3d2e; }
+      .pill-btn:disabled { opacity: 0.45; }
+      .pill-btn.selected { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
+      .pill-btn.unselected { color: var(--dim); }
+
+      .search-wrap { position: relative; }
+      .search-wrap .icon {
+        position: absolute; inset-inline-start: 12px; top: 50%; transform: translateY(-50%);
+        color: var(--dim); pointer-events: none;
+      }
+      .search-input {
+        width: 100%; border-radius: 999px; border: 1px solid var(--border);
+        background: var(--surface); padding: 12px 16px; padding-inline-start: 40px; font-size: 16px;
+      }
+      .text-input {
+        width: 100%; margin-top: 4px; border-radius: 12px; border: 1px solid var(--border);
+        background: var(--surface); padding: 12px; font-size: 16px;
+      }
+
+      /* Mushaf */
+      .picker { margin-top: 16px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface-alt); padding: 12px; }
+      .picker-list {
+        margin: 12px 0 0; padding: 0; padding-inline-end: 4px; list-style: none;
+        display: grid; gap: 4px; max-height: 320px; overflow-y: auto;
+      }
+      @media (min-width: 640px) { .picker-list { grid-template-columns: 1fr 1fr; } }
+      .surah-item {
+        display: flex; width: 100%; align-items: center; gap: 12px; border-radius: 12px;
+        padding: 10px 12px; text-align: start; background: var(--surface); min-height: 56px;
+      }
+      .surah-item:hover { background: var(--surface-alt); }
+      .surah-item.current { background: var(--accent); color: var(--on-accent); }
+      .surah-num {
+        display: flex; height: 36px; width: 36px; flex-shrink: 0; transform: rotate(45deg);
+        align-items: center; justify-content: center; border-radius: 9px; border: 1px solid var(--gold);
+      }
+      .surah-num span { transform: rotate(-45deg); font-size: 14px; font-weight: 700; }
+      .surah-item .name { display: block; font-size: 20px; line-height: 28px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .surah-item .meta { display: block; font-size: 12px; color: var(--dim); }
+      .surah-item.current .meta { color: inherit; opacity: 0.85; }
+      .reader-toolbar { margin-top: 16px; }
+      .reader-toolbar .spacer { margin-inline-start: auto; display: flex; gap: 8px; }
+      .font-btn { font-weight: 700; border: 1px solid var(--border); background: var(--surface); }
+      .font-btn:disabled { opacity: 0.4; }
+      .night-btn { border: 1px solid var(--border); background: var(--surface); }
+      .night-btn.on { border-color: var(--gold); background: #0a2018; color: #e8d48a; }
+      .reader-page {
+        margin-top: 12px; border: 2px solid var(--gold); border-radius: 16px;
+        padding: 20px 16px; background: #fffdf4; color: #16281e; transition: background-color 0.2s, color 0.2s;
+      }
+      @media (min-width: 640px) { .reader-page { padding: 20px 28px; } }
+      .reader-page.night { background: #0a2018; color: #f3e9c8; border-color: #2c5a44; }
+      .surah-heading { text-align: center; }
+      .surah-heading .plate {
+        display: inline-block; border: 1px solid var(--gold); border-radius: 999px;
+        padding: 6px 24px; font-size: 26px; line-height: 1.8;
+      }
+      .surah-heading .sub { margin-top: 8px; font-size: 14px; opacity: 0.75; }
+      .basmala-line { margin: 16px 0 0; text-align: center; line-height: 1.8; }
+      .ayahs { margin: 12px 0 0; text-align: start; }
+      .ayah { cursor: pointer; border-radius: 8px; padding: 0 2px; }
+      .ayah.current { background: rgb(201 162 39 / 0.30); box-shadow: inset 0 0 0 1px rgb(201 162 39 / 0.65); }
+      .ayah .num { color: var(--gold); white-space: nowrap; }
+      .sadaq { margin: 20px 0 0; text-align: center; font-size: 20px; opacity: 0.8; }
+      .reader-empty { padding: 40px 0; text-align: center; }
+      .ayah-nav { margin-top: 16px; }
+      .ayah-nav .next { background: #0b3d2e; color: #f7f3e8; border-color: #0b3d2e; font-weight: 700; flex: 1; min-height: 48px; box-shadow: 0 1px 3px rgb(0 0 0 / 0.2); }
+      @media (min-width: 640px) { .ayah-nav .next { flex: none; padding-inline: 32px; } }
+      .ayah-nav .prev { min-height: 48px; }
+
+      /* Recorder */
+      .recorder { text-align: center; padding: 32px 16px; }
+      .timer { font-size: 48px; font-weight: 600; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+      .rec-status { margin-top: 4px; font-size: 14px; color: var(--dim); }
+      .meter { margin: 24px auto 0; display: flex; height: 48px; max-width: 384px; align-items: flex-end; justify-content: center; gap: 4px; }
+      .meter span { width: 6px; border-radius: 999px; background: var(--border); transition: height 0.1s, background-color 0.1s; }
+      .record-controls { margin-top: 28px; display: flex; align-items: center; justify-content: center; gap: 20px; }
+      .big-btn {
+        display: flex; height: 112px; width: 112px; align-items: center; justify-content: center;
+        border-radius: 999px; border: 4px solid var(--gold); box-shadow: 0 10px 20px rgb(0 0 0 / 0.18);
+        background: #0b3d2e; color: #f7f3e8;
+      }
+      .big-btn:active { transform: scale(0.95); }
+      .big-btn:disabled { opacity: 0.85; }
+      .big-btn.stop { background: #b42318; color: #fff; }
+      .big-btn .icon { width: 48px; height: 48px; }
+      .big-btn.stop .icon { width: 40px; height: 40px; fill: currentColor; }
+      .side-btn {
+        display: flex; height: 56px; width: 56px; align-items: center; justify-content: center;
+        border-radius: 999px; border: 1px solid var(--border); background: var(--surface);
+      }
+      .side-btn .icon { width: 24px; height: 24px; }
+      .record-label { margin-top: 16px; font-size: 14px; font-weight: 500; }
+      @keyframes record-pulse {
+        0%, 100% { box-shadow: 0 0 0 0 rgb(180 35 24 / 0.35); }
+        50% { box-shadow: 0 0 0 18px rgb(180 35 24 / 0); }
+      }
+      .recording-pulse { animation: record-pulse 1.6s ease-in-out infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      .spin { animation: spin 1s linear infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        .recording-pulse, .spin { animation: none; }
+        html { scroll-behavior: auto; }
+      }
+
+      .mic-error {
+        margin: 24px auto 0; max-width: 512px; border: 1px solid var(--danger); border-radius: 16px;
+        background: var(--surface-alt); padding: 16px; text-align: start;
+      }
+      .mic-error h3 { color: var(--danger); }
+      .mic-error ol { margin: 8px 0 0; padding-inline-start: 20px; font-size: 14px; line-height: 24px; }
+      .mic-error .actions { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+      .mic-check-wrap { margin: 20px auto 0; max-width: 512px; text-align: start; }
+      .mic-check-result {
+        margin-top: 12px; border: 1px solid var(--border); border-radius: 16px;
+        background: var(--surface-alt); padding: 12px 16px;
+      }
+      .mic-check-result ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 14px; line-height: 24px; }
+      .mic-check-result li { display: flex; align-items: flex-start; gap: 8px; }
+      .mic-check-result li .icon { margin-top: 4px; }
+
+      .monitor {
+        margin: 28px auto 0; max-width: 512px; border: 1px solid var(--border); border-radius: 16px;
+        background: var(--surface-alt); padding: 16px; text-align: start;
+      }
+      .switch {
+        position: relative; height: 36px; width: 64px; flex-shrink: 0; border-radius: 999px;
+        background: var(--border); transition: background-color 0.2s;
+      }
+      .switch .knob {
+        position: absolute; top: 4px; inset-inline-start: 4px; height: 28px; width: 28px;
+        border-radius: 999px; background: var(--surface); box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+        transition: inset-inline-start 0.2s;
+      }
+      .switch.on { background: var(--accent); }
+      .switch.on .knob { inset-inline-start: 32px; }
+      .headphone-note {
+        margin-top: 8px; display: flex; align-items: flex-start; gap: 8px; border-radius: 12px;
+        background: var(--surface); padding: 8px 12px; font-size: 14px; font-weight: 500; line-height: 24px;
+      }
+      .headphone-note .icon { margin-top: 2px; }
+      .preset-grid-live { margin-top: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .preset-grid-live button { padding-inline: 8px; font-size: 14px; }
+      .strength-box { margin-top: 16px; }
+      .strength-box.disabled, .dimmed { opacity: 0.5; }
+      .slider-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 500; }
+      .strength-levels { margin-top: 8px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .strength-levels button { font-size: 14px; }
+      .sliders-grid { margin-top: 16px; display: grid; gap: 16px; }
+      @media (min-width: 640px) { .sliders-grid { grid-template-columns: 1fr 1fr; } }
+      .slider-field { display: block; font-size: 14px; font-weight: 500; }
+      .slider-field .hint { display: block; margin-top: 4px; font-size: 12px; font-weight: 400; color: var(--dim); }
+      input[type="range"].studio-range {
+        -webkit-appearance: none; appearance: none; width: 100%; height: 6px; margin-top: 8px;
+        border-radius: 999px; outline: none;
+        background: linear-gradient(to left, var(--gold) 0%, var(--gold) var(--fill, 50%), var(--border) var(--fill, 50%), var(--border) 100%);
+      }
+      input[type="range"].studio-range::-webkit-slider-thumb {
+        -webkit-appearance: none; appearance: none; width: 26px; height: 26px; border-radius: 50%;
+        background: var(--surface); border: 3px solid var(--accent);
+        box-shadow: 0 1px 4px rgb(0 0 0 / 0.25); cursor: pointer;
+      }
+      input[type="range"].studio-range::-moz-range-thumb {
+        width: 22px; height: 22px; border-radius: 50%; background: var(--surface);
+        border: 3px solid var(--accent); box-shadow: 0 1px 4px rgb(0 0 0 / 0.25); cursor: pointer;
+      }
+      .monitor-volume { margin-top: 16px; display: flex; align-items: center; gap: 12px; }
+      .monitor-volume .slider-field { flex: 1; min-width: 0; }
+      .upload-row { margin-top: 28px; border-top: 1px solid var(--border); padding-top: 20px; }
+      .upload-row .pill-btn { min-height: 48px; padding-inline: 20px; }
+
+      /* Editor */
+      .editor { padding: 24px 16px; }
+      .waveform {
+        position: relative; display: block; height: 96px; width: 100%; overflow: hidden;
+        border-radius: 16px; background: var(--surface-alt); padding: 0 8px; margin-top: 20px;
+      }
+      .waveform .bars { display: flex; height: 100%; align-items: center; gap: 2px; }
+      .waveform .bars span { flex: 1; border-radius: 999px; background: var(--border); opacity: 0.65; }
+      .waveform .bars span.inside { background: var(--accent-soft); opacity: 1; }
+      .waveform .playhead { position: absolute; top: 0; height: 100%; width: 2px; background: var(--gold); }
+      .trim-grid { margin-top: 16px; display: grid; gap: 16px; }
+      @media (min-width: 640px) { .trim-grid { grid-template-columns: 1fr 1fr; } }
+      .compare-box { margin-top: 24px; border-radius: 16px; background: var(--surface-alt); padding: 16px; }
+      .compare-toggle {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 4px; border-radius: 999px;
+        border: 1px solid var(--border); background: var(--surface); padding: 4px;
+      }
+      .compare-toggle button { min-height: 44px; border-radius: 999px; padding: 8px 12px; font-weight: 600; color: var(--dim); }
+      .compare-toggle button.selected { background: var(--accent); color: var(--on-accent); }
+      .preview-row { margin-top: 16px; display: flex; align-items: center; gap: 16px; }
+      .preview-btn {
+        display: flex; height: 64px; width: 64px; flex-shrink: 0; align-items: center; justify-content: center;
+        border-radius: 999px; border: 3px solid var(--gold); background: #0b3d2e; color: #f7f3e8;
+        box-shadow: 0 2px 6px rgb(0 0 0 / 0.2);
+      }
+      .preview-btn .icon { width: 28px; height: 28px; }
+      .progress { height: 8px; overflow: hidden; border-radius: 999px; background: var(--border); }
+      .progress > div { height: 100%; border-radius: 999px; background: var(--gold); transition: width 0.2s; }
+      .preview-meta { margin-top: 8px; display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--dim); }
+      .preview-meta .time { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+      .section-head { margin-top: 28px; }
+      .preset-grid { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      @media (min-width: 640px) { .preset-grid { grid-template-columns: repeat(3, 1fr); } }
+      @media (min-width: 1024px) { .preset-grid { grid-template-columns: repeat(5, 1fr); } }
+      .preset-card {
+        min-height: 64px; border-radius: 16px; border: 1px solid var(--border);
+        background: var(--surface); padding: 12px; text-align: start;
+      }
+      .preset-card.selected { border-color: var(--gold); background: var(--surface-alt); box-shadow: 0 0 0 2px var(--gold); }
+      .preset-card .label { display: flex; align-items: center; gap: 4px; font-weight: 700; }
+      .preset-card .hint { display: block; margin-top: 4px; font-size: 12px; line-height: 20px; color: var(--dim); }
+      .strength-card { margin-top: 20px; border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+      .save-box { margin-top: 32px; border-top: 1px solid var(--border); padding-top: 24px; }
+      .save-grid { margin-top: 16px; display: grid; gap: 16px; }
+      @media (min-width: 640px) {
+        .save-grid { grid-template-columns: 1fr 1fr; }
+        .save-grid .wide { grid-column: span 2; }
+      }
+      .save-actions { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; }
+      .save-btn {
+        display: inline-flex; min-height: 56px; flex: 1; align-items: center; justify-content: center; gap: 8px;
+        border-radius: 999px; background: #0b3d2e; color: #f7f3e8; padding: 12px 24px;
+        font-size: 18px; font-weight: 700; box-shadow: 0 4px 10px rgb(0 0 0 / 0.18);
+      }
+      @media (min-width: 640px) { .save-btn { flex: none; padding-inline: 40px; } }
+      .save-btn:disabled { opacity: 0.6; }
+      .save-actions .pill-btn { min-height: 56px; padding-inline: 24px; }
+
+      /* Library */
+      .library { margin-top: 40px; scroll-margin-top: 16px; }
+      .library-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
+      .library-search { width: 100%; }
+      @media (min-width: 640px) { .library-search { width: 256px; } }
+      .library-empty {
+        margin-top: 24px; border: 1px dashed var(--border); border-radius: 24px;
+        background: var(--surface); padding: 40px 16px; text-align: center;
+      }
+      .library-empty .icon { width: 40px; height: 40px; color: var(--gold); }
+      .library-list { margin: 20px 0 0; padding: 0; list-style: none; display: grid; gap: 16px; }
+      .recording-card {
+        border: 1px solid var(--border); border-radius: 24px; background: var(--surface);
+        padding: 16px; box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+      }
+      .recording-top { display: flex; align-items: flex-start; gap: 12px; }
+      .play-btn {
+        display: flex; height: 56px; width: 56px; flex-shrink: 0; align-items: center; justify-content: center;
+        border-radius: 999px; border: 3px solid var(--gold); background: #0b3d2e; color: #f7f3e8;
+        box-shadow: 0 2px 6px rgb(0 0 0 / 0.2);
+      }
+      .play-btn .icon { width: 24px; height: 24px; }
+      .recording-title { margin: 0; font-size: 24px; line-height: 1.5; }
+      .recording-title .verses { margin-inline-start: 8px; font-size: 18px; color: var(--dim); }
+      .recording-meta { margin-top: 4px; font-size: 14px; line-height: 24px; color: var(--dim); }
+      .recording-note { margin-top: 4px; font-size: 14px; line-height: 24px; }
+      .recording-progress { margin-top: 12px; display: flex; align-items: center; gap: 12px; }
+      .recording-progress .progress { flex: 1; }
+      .recording-actions { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; border-top: 1px solid var(--border); padding-top: 12px; }
+      .recording-actions .pill-btn { font-size: 14px; }
+      .edit-box { margin-top: 16px; display: grid; gap: 12px; border-top: 1px solid var(--border); padding-top: 16px; }
+      @media (min-width: 640px) {
+        .edit-box { grid-template-columns: 1fr 1fr; }
+        .edit-box .wide, .edit-box .actions { grid-column: span 2; }
+      }
+      .delete-box { margin-top: 16px; border-radius: 16px; background: var(--surface-alt); padding: 12px 16px; }
+      .delete-box .actions { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+      .delete-confirm { background: #b42318; color: #fff; border-color: #b42318; font-weight: 700; }
+
+      footer { margin-top: 48px; text-align: center; }
+      footer p { font-size: 20px; line-height: 1.8; color: var(--dim); }
+
+      /* Sticky record bar */
+      .sticky-bar {
+        position: fixed; inset-inline: 0; bottom: 0; z-index: 40; pointer-events: none;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .sticky-inner { margin: 0 auto; width: 100%; max-width: 768px; padding: 0 16px; }
+      .sticky-pill {
+        pointer-events: auto; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+        border-radius: 999px; border: 2px solid var(--gold); background: #0b3d2e; color: #f7f3e8;
+        padding: 8px; padding-inline-start: 16px; box-shadow: 0 12px 28px rgb(0 0 0 / 0.35);
+      }
+      .sticky-surah { flex: 1; min-width: 0; font-size: 20px; line-height: 28px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .sticky-surah .from { margin-inline-start: 8px; font-size: 16px; opacity: 0.8; }
+      .sticky-record {
+        display: inline-flex; min-height: 48px; flex-shrink: 0; align-items: center; gap: 8px;
+        border-radius: 999px; background: #c9a227; color: #12261e; padding: 8px 20px; font-weight: 700;
+        box-shadow: 0 2px 6px rgb(0 0 0 / 0.25);
+      }
+      .sticky-record:disabled { opacity: 0.85; }
+      .sticky-next {
+        display: inline-flex; min-height: 44px; flex: 1; align-items: center; justify-content: center; gap: 4px;
+        border-radius: 999px; background: #c9a227; color: #12261e; padding: 8px 12px; font-weight: 700;
+      }
+      .sticky-next:disabled { opacity: 0.4; }
+      .sticky-icon {
+        display: flex; height: 44px; width: 44px; flex-shrink: 0; align-items: center; justify-content: center;
+        border-radius: 999px; border: 1px solid #e8d48a; color: #f7f3e8;
+      }
+      .sticky-icon.stop { background: #b42318; border-color: #b42318; color: #fff; }
+      .sticky-icon.stop .icon { fill: currentColor; }
+      .sticky-icon.cancel { color: #ffb4a8; }
+      .rec-dot { height: 12px; width: 12px; flex-shrink: 0; border-radius: 999px; background: #ff6b5e; }
+      .rec-dot.paused { background: #e8d48a; }
+      @keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      .rec-dot.live { animation: pulse-dot 1.2s ease-in-out infinite; }
+      @media (prefers-reduced-motion: reduce) { .rec-dot.live { animation: none; } }
+      .sticky-time { flex-shrink: 0; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    </style>
+  </head>
+  <body>
+    <header class="star-lattice">
+      <p class="basmala font-quran">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <p class="header-sub">
+        اقرأ من المصحف وسجّل تلاوتك بصوتك من الكمبيوتر، وحسّن وضوحها، ونزّلها على
+        جهازك لتسمعها وتشاركها
+      </p>
+    </header>
+
+    <main>
+      <div id="notice" class="notice hidden" role="status">
+        <span data-icon="sparkles" class="gold" style="margin-top:2px"></span>
+        <p id="notice-text"></p>
+        <button type="button" id="notice-close" class="icon-btn dim" aria-label="إغلاق التنبيه">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+
+      <!-- Mushaf -->
+      <section id="mushaf" class="card" aria-label="المصحف">
+        <div class="row">
+          <h2 class="title"><span data-icon="book-open" class="gold icon-lg"></span>المصحف</h2>
+          <span class="small dim">اقرأ وسجّل من نفس الشاشة</span>
+          <div class="row" style="margin-inline-start:auto">
+            <button type="button" id="picker-toggle" class="pill-btn gold-border" aria-expanded="false">
+              <span data-icon="list"></span>اختر سورة<span data-icon="chevron-down" class="icon-sm" id="picker-chevron"></span>
+            </button>
+            <button type="button" id="mushaf-show" class="pill-btn hidden">إظهار النص</button>
+          </div>
+        </div>
+
+        <div id="picker" class="picker hidden">
+          <div class="search-wrap">
+            <span data-icon="search"></span>
+            <input id="picker-search" type="search" class="search-input" placeholder="ابحث باسم السورة أو رقمها…" aria-label="البحث في قائمة السور" />
+          </div>
+          <div id="picker-body"></div>
+        </div>
+
+        <div id="mushaf-body">
+          <div class="row reader-toolbar">
+            <button type="button" id="surah-prev" class="pill-btn small" aria-label="السورة السابقة">
+              <span data-icon="chevron-right"></span>السابقة
+            </button>
+            <button type="button" id="surah-next" class="pill-btn small" aria-label="السورة التالية">
+              التالية<span data-icon="chevron-left"></span>
+            </button>
+            <div class="spacer">
+              <button type="button" id="font-dec" class="icon-btn font-btn" aria-label="تصغير خط المصحف">أ−</button>
+              <button type="button" id="font-inc" class="icon-btn font-btn" style="font-size:20px" aria-label="تكبير خط المصحف">أ+</button>
+              <button type="button" id="night-toggle" class="icon-btn night-btn" aria-pressed="false" aria-label="الوضع الليلي للمصحف">
+                <span data-icon="moon" id="night-icon"></span>
+              </button>
+            </div>
+          </div>
+
+          <div id="reader-page" class="reader-page">
+            <div class="surah-heading">
+              <p class="plate font-quran" id="reader-surah-name">سُورَةُ الفاتحة</p>
+              <p class="sub" id="reader-surah-meta"></p>
+            </div>
+            <div id="reader-content"></div>
+          </div>
+
+          <div class="row ayah-nav">
+            <button type="button" id="ayah-prev" class="pill-btn prev">
+              <span data-icon="chevron-right"></span>الآية السابقة
+            </button>
+            <button type="button" id="ayah-next" class="pill-btn next">
+              الآية التالية<span data-icon="chevron-left"></span>
+            </button>
+            <p class="small dim" style="margin:0">اضغط أي آية لإبرازها وتتبّع موضعك أثناء التلاوة.</p>
+          </div>
+          <p class="tiny dim" style="margin-top:12px">
+            النص بالرسم العثماني من AlQuran Cloud. السورة المفتوحة تصبح عنوان
+            تسجيلك تلقائيًا.
+          </p>
+        </div>
+      </section>
+
+      <section id="tip" class="tip">
+        <span data-icon="lightbulb" class="gold icon-lg" style="margin-top:2px"></span>
+        <p>
+          <strong>قبل التسجيل:</strong> اختر مكانًا هادئًا، وقرّب الميكروفون من
+          فمك دون أن يلامسه، وتكلّم بصوتك الطبيعي دون رفع، واترك ثانية صمت في
+          البداية والنهاية. الاستوديو يسجّل صوتك الخام دون كتم الجهاز الذي
+          يقطّع الكلمات الخافتة، والتحسين بعده لطيف لا يمسّ تلاوتك.
+        </p>
+      </section>
+
+      <!-- Recorder -->
+      <section id="recorder" class="card recorder" aria-label="تسجيل تلاوة جديدة">
+        <div id="timer" dir="ltr" class="timer" aria-label="مدة التسجيل 0:00">0:00</div>
+        <p id="rec-status" class="rec-status">اضغط الزر وابدأ التلاوة</p>
+        <div id="meter" class="meter" aria-hidden="true"></div>
+        <div id="record-controls" class="record-controls"></div>
+        <p id="record-label" class="record-label" role="status">ابدأ التسجيل</p>
+        <button type="button" id="cancel-starting" class="pill-btn gold-border hidden" style="margin-top:12px">
+          <span data-icon="x"></span>إلغاء الانتظار
+        </button>
+
+        <div id="mic-error"></div>
+
+        <div id="mic-check-wrap" class="mic-check-wrap">
+          <button type="button" id="mic-check-btn" class="pill-btn small dim" aria-label="فحص الميكروفون">
+            <span data-icon="activity" id="mic-check-icon"></span><span id="mic-check-label">فحص الميكروفون</span>
+          </button>
+          <div id="mic-check-result"></div>
+        </div>
+
+        <!-- Live monitor -->
+        <div class="monitor">
+          <div class="row-between">
+            <h3 class="title"><span data-icon="headphones" class="gold icon-lg"></span>السماع المباشر أثناء التسجيل</h3>
+            <button type="button" id="monitor-switch" class="switch" role="switch" aria-checked="false" aria-label="السماع المباشر أثناء التسجيل">
+              <span class="knob"></span>
+            </button>
+          </div>
+          <p id="monitor-status" class="small dim" role="status" style="margin-top:8px;line-height:24px"></p>
+          <p class="headphone-note">
+            <span data-icon="headphones" class="gold"></span>
+            <span>استخدم سماعة رأس. السماعة الخارجية ترجع الصوت والصدى إلى الميكروفون فيتشوّه التسجيل ويحدث صفير.</span>
+          </p>
+
+          <div id="live-presets" class="preset-grid-live" role="group" aria-label="اختيار قالب السماع المباشر"></div>
+
+          <div id="live-strength-box" class="strength-box">
+            <div class="slider-head">
+              <label for="live-strength">قوة القالب</label>
+              <span class="dim"><span class="strength-word">متوازن</span> <span dir="ltr" class="strength-value" style="font-variant-numeric:tabular-nums">100%</span></span>
+            </div>
+            <input id="live-strength" type="range" class="studio-range strength-range" min="30" max="130" step="5" value="100" aria-label="قوة القالب أثناء التسجيل" />
+            <div class="strength-levels" data-strength-levels="live"></div>
+          </div>
+
+          <div id="live-sliders" class="sliders-grid"></div>
+
+          <div class="monitor-volume">
+            <button type="button" id="monitor-mute" class="icon-btn" style="border:1px solid var(--border);background:var(--surface);color:var(--accent)" aria-pressed="false" aria-label="كتم السماع المباشر">
+              <span data-icon="volume-2" id="monitor-mute-icon"></span>
+            </button>
+            <label class="slider-field">
+              <span class="slider-head">مستوى السماع<span dir="ltr" id="monitor-volume-value" class="dim" style="font-variant-numeric:tabular-nums">70%</span></span>
+              <input id="monitor-volume" type="range" class="studio-range" min="0" max="100" step="1" value="70" aria-label="مستوى السماع المباشر" />
+            </label>
+          </div>
+
+          <p class="tiny dim" style="margin-top:12px">
+            إزالة ضوضاء الخلفية وتطبيع علو الصوت النهائي يُطبَّقان على النسخة
+            المحفوظة بعد إنهاء التسجيل؛ ما تسمعه الآن هو القالب بموازنته وصداه،
+            وهو نفسه الذي يبدأ به المحرر بعد الإيقاف. وقد تلاحظ تأخيرًا بسيطًا
+            طبيعيًا في السماع.
+          </p>
+        </div>
+
+        <div id="upload-row" class="upload-row">
+          <input id="file-input" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.webm" class="hidden" aria-label="اختيار ملف صوتي من الجهاز" />
+          <button type="button" id="upload-btn" class="pill-btn gold-border">
+            <span data-icon="upload"></span>أو ارفع تسجيلًا موجودًا من جهازك
+          </button>
+        </div>
+      </section>
+
+      <!-- Editor -->
+      <section id="editor" class="card editor hidden" aria-label="تحسين التلاوة وحفظها">
+        <div class="row-between">
+          <h2 class="title" style="font-size:18px"><span data-icon="waves" class="gold icon-lg"></span>تحسين التلاوة</h2>
+          <span id="editor-source" class="small dim"></span>
+        </div>
+
+        <button type="button" id="waveform" class="waveform" aria-label="الموجة الصوتية، اضغط للانتقال داخل التسجيل">
+          <span class="bars" id="waveform-bars"></span>
+          <span class="playhead" id="waveform-playhead" style="right:0%"></span>
+        </button>
+
+        <div class="trim-grid">
+          <label class="slider-field">
+            <span class="slider-head">قص البداية: <span dir="ltr" id="trim-start-value" style="font-variant-numeric:tabular-nums">0:00</span></span>
+            <input id="trim-start" type="range" class="studio-range" min="0" max="0" step="0.1" value="0" aria-label="قص بداية التسجيل بالثواني" />
+          </label>
+          <label class="slider-field">
+            <span class="slider-head">قص النهاية عند: <span dir="ltr" id="trim-end-value" style="font-variant-numeric:tabular-nums">0:00</span></span>
+            <input id="trim-end" type="range" class="studio-range" min="0" max="0" step="0.1" value="0" aria-label="قص نهاية التسجيل بالثواني" />
+          </label>
+        </div>
+        <p class="small dim" style="margin-top:8px">
+          مدة التلاوة بعد القص: <span dir="ltr" id="trim-length" style="font-variant-numeric:tabular-nums">0:00</span>
+          — يُقصّ صمت الطرفين فقط مع هامش واسع يحمي بدايات الكلمات الخافتة
+          ونهايات المدود، وعدّل بالمنزلقين إن أردت.
+        </p>
+
+        <div class="compare-box">
+          <div class="compare-toggle" role="group" aria-label="المقارنة قبل التحسين وبعده">
+            <button type="button" id="compare-before" aria-pressed="false">قبل التحسين</button>
+            <button type="button" id="compare-after" aria-pressed="true" class="selected">بعد التحسين</button>
+          </div>
+          <div class="preview-row">
+            <button type="button" id="preview-btn" class="preview-btn" aria-label="تشغيل المعاينة">
+              <span data-icon="play" id="preview-icon"></span>
+            </button>
+            <div style="flex:1;min-width:0">
+              <div class="progress" role="progressbar" aria-label="تقدم المعاينة" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" id="preview-progress">
+                <div id="preview-progress-fill" style="width:0%"></div>
+              </div>
+              <p class="preview-meta">
+                <span data-icon="ear" class="icon-sm"></span>
+                <span id="preview-status">تسمع الآن النسخة المحسّنة — بدّل إلى «قبل» لتقارن في نفس الموضع</span>
+                <span dir="ltr" class="time" id="preview-time">0:00 / 0:00</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="title section-head"><span data-icon="sparkles" class="gold"></span>إعدادات جاهزة</h3>
+        <div id="editor-presets" class="preset-grid"></div>
+
+        <div id="editor-strength-box" class="strength-card">
+          <div class="row-between">
+            <label for="editor-strength" style="font-weight:700">قوة القالب</label>
+            <span class="small dim"><span class="strength-word">متوازن</span> <span dir="ltr" class="strength-value" style="font-variant-numeric:tabular-nums">100%</span></span>
+          </div>
+          <input id="editor-strength" type="range" class="studio-range strength-range" min="30" max="130" step="5" value="100" aria-label="قوة القالب" style="margin-top:12px" />
+          <div class="strength-levels" data-strength-levels="editor" style="margin-top:12px"></div>
+          <p id="strength-note" class="tiny dim" style="margin-top:12px">
+            تخفّف أو تقوّي تأثير القالب كله دفعة واحدة دون تغيير توازنه، وتبقى
+            ثابتة وأنت تبدّل بين القوالب لتقارن.
+          </p>
+        </div>
+
+        <p class="small dim" style="margin-top:12px;line-height:24px">
+          التحسين لطيف عمدًا حتى لا يقطّع بدايات الكلمات ولا نهايات المدود. إن
+          سمعت أي تقطيع جرّب «بدون معالجة» للمقارنة، أو خفّف منزلق إزالة
+          الضوضاء — ولا ترفعه إلا إن كانت ضوضاء الخلفية واضحة فعلًا.
+        </p>
+
+        <h3 class="title section-head">
+          <span data-icon="sliders-horizontal" class="gold"></span>ضبط دقيق
+          <span id="custom-note" class="small dim hidden" style="font-weight:500">(ضبط يدوي)</span>
+        </h3>
+        <div id="editor-sliders" class="sliders-grid" style="gap:20px"></div>
+
+        <div class="save-box">
+          <h3 class="title"><span data-icon="book-open" class="gold"></span>حفظ التلاوة على جهازك</h3>
+          <div class="save-grid">
+            <div>
+              <label for="surah-input" class="small" style="font-weight:500">اسم السورة</label>
+              <input id="surah-input" class="text-input" list="surah-list" placeholder="مثل: الكهف" />
+              <datalist id="surah-list"></datalist>
+              <p id="surah-error" class="small danger hidden" role="alert" style="margin-top:4px"></p>
+            </div>
+            <div>
+              <label for="verses-input" class="small" style="font-weight:500">الآيات <span class="dim" style="font-weight:400">(اختياري)</span></label>
+              <input id="verses-input" class="text-input" placeholder="مثل: الآيات ١–١٠" />
+            </div>
+            <div class="wide">
+              <label for="note-input" class="small" style="font-weight:500">ملاحظة <span class="dim" style="font-weight:400">(اختياري)</span></label>
+              <input id="note-input" class="text-input" placeholder="مثل: تلاوة الفجر، أو هدية للوالدة" />
+            </div>
+          </div>
+          <p id="save-error" class="small danger hidden" role="alert" style="margin-top:12px"></p>
+          <p class="small dim" style="margin-top:12px;line-height:24px">
+            هذه النسخة المستقلة تنزّل تلاوتك ملف WAV على كمبيوترك، وتبقى نسخة
+            منها في قائمة هذه الجلسة أسفل حتى تغلق الصفحة — فالملف المنزّل هو
+            حفظك الدائم.
+          </p>
+          <div class="save-actions">
+            <button type="button" id="save-btn" class="save-btn">
+              <span data-icon="download" class="icon-lg" id="save-icon"></span><span id="save-label">تنزيل التلاوة</span>
+            </button>
+            <button type="button" id="share-btn" class="pill-btn">
+              <span data-icon="share-2"></span>مشاركة
+            </button>
+            <button type="button" id="discard-btn" class="pill-btn dim">
+              <span data-icon="rotate-ccw"></span>إعادة التسجيل
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Session library -->
+      <section id="library" class="library" aria-label="تلاوات هذه الجلسة">
+        <div class="library-head">
+          <h2 class="title">
+            <span data-icon="book-open" class="gold icon-lg"></span>تلاوات هذه الجلسة
+            <span id="library-count" class="small dim hidden" style="font-weight:500"></span>
+          </h2>
+          <div class="search-wrap library-search hidden" id="library-search-wrap">
+            <span data-icon="search"></span>
+            <input id="library-search" type="search" class="search-input" placeholder="ابحث باسم السورة…" aria-label="البحث في تلاوات الجلسة باسم السورة" />
+          </div>
+        </div>
+        <div id="library-body"></div>
+      </section>
+
+      <footer>
+        <p class="font-quran">﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾</p>
+      </footer>
+    </main>
+
+    <div id="sticky-bar" class="sticky-bar">
+      <div class="sticky-inner">
+        <div class="sticky-pill" role="region" aria-label="شريط التسجيل أثناء القراءة" id="sticky-pill"></div>
+      </div>
+    </div>
+
+    <script>
+      "use strict";
+      var ICON_PATHS = {"activity": "<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>", "book-open": "<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "download": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"7 10 12 15 17 10\"/><line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"/>", "ear": "<path d=\"M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0\"/><path d=\"M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4\"/>", "headphones": "<path d=\"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3\"/>", "lightbulb": "<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/>", "loader-circle": "<path d=\"M21 12a9 9 0 1 1-6.219-8.56\"/>", "mic": "<path d=\"M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z\"/><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/><line x1=\"12\" x2=\"12\" y1=\"19\" y2=\"22\"/>", "mic-off": "<line x1=\"2\" x2=\"22\" y1=\"2\" y2=\"22\"/><path d=\"M18.89 13.23A7.12 7.12 0 0 0 19 12v-2\"/><path d=\"M5 10v2a7 7 0 0 0 12 5\"/><path d=\"M15 9.34V5a3 3 0 0 0-5.68-1.33\"/><path d=\"M9 9v3a3 3 0 0 0 5.12 2.12\"/><line x1=\"12\" x2=\"12\" y1=\"19\" y2=\"22\"/>", "pause": "<rect x=\"14\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/><rect x=\"6\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/>", "pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>", "play": "<polygon points=\"6 3 20 12 6 21 6 3\"/>", "rotate-ccw": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>", "save": "<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\"/><path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\"/><path d=\"M7 3v4a1 1 0 0 0 1 1h7\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/>", "share-2": "<circle cx=\"18\" cy=\"5\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\"/><line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\"/>", "sliders-horizontal": "<line x1=\"21\" x2=\"14\" y1=\"4\" y2=\"4\"/><line x1=\"10\" x2=\"3\" y1=\"4\" y2=\"4\"/><line x1=\"21\" x2=\"12\" y1=\"12\" y2=\"12\"/><line x1=\"8\" x2=\"3\" y1=\"12\" y2=\"12\"/><line x1=\"21\" x2=\"16\" y1=\"20\" y2=\"20\"/><line x1=\"12\" x2=\"3\" y1=\"20\" y2=\"20\"/><line x1=\"14\" x2=\"14\" y1=\"2\" y2=\"6\"/><line x1=\"8\" x2=\"8\" y1=\"10\" y2=\"14\"/><line x1=\"16\" x2=\"16\" y1=\"18\" y2=\"22\"/>", "sparkles": "<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"/><path d=\"M20 3v4\"/><path d=\"M22 5h-4\"/><path d=\"M4 17v2\"/><path d=\"M5 18H3\"/>", "square": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/>", "trash-2": "<path d=\"M3 6h18\"/><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"/><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"/><line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\"/><line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\"/>", "upload": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"17 8 12 3 7 8\"/><line x1=\"12\" x2=\"12\" y1=\"3\" y2=\"15\"/>", "volume-2": "<path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\"/><path d=\"M16 9a5 5 0 0 1 0 6\"/><path d=\"M19.364 18.364a9 9 0 0 0 0-12.728\"/>", "volume-x": "<path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\"/><line x1=\"22\" x2=\"16\" y1=\"9\" y2=\"15\"/><line x1=\"16\" x2=\"22\" y1=\"9\" y2=\"15\"/>", "waves": "<path d=\"M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/><path d=\"M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/><path d=\"M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/>", "x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>", "chevron-down": "<path d=\"m6 9 6 6 6-6\"/>", "chevron-left": "<path d=\"m15 18-6-6 6-6\"/>", "chevron-right": "<path d=\"m9 18 6-6-6-6\"/>", "list": "<path d=\"M3 12h.01\"/><path d=\"M3 18h.01\"/><path d=\"M3 6h.01\"/><path d=\"M8 12h13\"/><path d=\"M8 18h13\"/><path d=\"M8 6h13\"/>", "moon": "<path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>"};
+      function icon(name, cls) {
+        return '<svg class="icon ' + (cls || "") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICON_PATHS[name] || "") + "</svg>";
+      }
+      document.querySelectorAll("[data-icon]").forEach(function (node) {
+        node.style.display = "inline-flex";
+        node.innerHTML = icon(node.getAttribute("data-icon"), node.classList.contains("icon-lg") ? "icon-lg" : node.classList.contains("icon-sm") ? "icon-sm" : "");
+      });
+      function $(id) { return document.getElementById(id); }
+      function esc(text) {
+        return String(text == null ? "" : text).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      // The 114 surahs: names for the save form's suggestions and the Mushaf
+// picker, with ayah counts and revelation type (metadata verified against
+// api.alquran.cloud/v1/surah on 2026-12-27).
+const SURAHS = [
+    "الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف",
+    "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "إبراهيم", "الحجر",
+    "النحل", "الإسراء", "الكهف", "مريم", "طه", "الأنبياء", "الحج", "المؤمنون",
+    "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم",
+    "لقمان", "السجدة", "الأحزاب", "سبأ", "فاطر", "يس", "الصافات", "ص",
+    "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية",
+    "الأحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم",
+    "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة",
+    "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك",
+    "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة",
+    "الإنسان", "المرسلات", "النبأ", "النازعات", "عبس", "التكوير", "الانفطار",
+    "المطففين", "الانشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر",
+    "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر",
+    "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة",
+    "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد",
+    "الإخلاص", "الفلق", "الناس",
+];
+const AYAH_COUNTS = [
+    7, 286, 200, 176, 120, 165, 206, 75, 129, 109, 123, 111, 43, 52, 99, 128,
+    111, 110, 98, 135, 112, 78, 118, 64, 77, 227, 93, 88, 69, 60, 34, 30, 73,
+    54, 45, 83, 182, 88, 75, 85, 54, 53, 89, 59, 37, 35, 38, 29, 18, 45, 60,
+    49, 62, 55, 78, 96, 29, 22, 24, 13, 14, 11, 11, 18, 12, 12, 30, 52, 52,
+    44, 28, 28, 20, 56, 40, 31, 50, 40, 46, 42, 29, 19, 36, 25, 22, 17, 19,
+    26, 30, 20, 15, 21, 11, 8, 8, 19, 5, 8, 8, 11, 11, 8, 3, 9, 5, 4, 7, 3,
+    6, 3, 5, 4, 5, 6,
+];
+// "M" = Makki, "D" = Madani, in surah order.
+const REVELATION = "MDDDDMMDDMMMDMMMMMMMMDMDMMMMMMMMDMMMMMMMMMMMMMDDDMMMMMDMDDDDDDDDDDMMMMMMMMMDMMMMMMMMMMMMMMMMMMMMMDDMMMMMMMMMMDMMMM";
+const SURAHS_META = SURAHS.map((name, i) => ({
+    number: i + 1,
+    name,
+    ayahCount: AYAH_COUNTS[i] ?? 0,
+    revelation: REVELATION[i] === "D" ? "مدنية" : "مكية",
+}));
+/** Strips diacritics and unifies letter forms so search forgives spelling. */
+function normalizeArabic(text) {
+    return text
+        .replace(/[ً-ٰٟـ]/g, "")
+        .replace(/[إأآ]/g, "ا")
+        .replace(/ة/g, "ه")
+        .replace(/ى/g, "ي")
+        .trim()
+        .toLowerCase();
+}
+/** 123 -> ١٢٣ (Arabic-Indic numerals, as printed in the Mushaf). */
+function toArabicNumerals(value) {
+    return String(value).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)] ?? d);
+}
+
+
+      // Audio engine for the recitation studio — everything runs in the browser.
+//
+// Pipeline: decode → trim → spectral noise reduction (STFT with a
+// minimum-statistics noise estimate) → high-pass → warmth/clarity EQ →
+// gentle dynamics compression → optional mosque reverb (generated impulse)
+// → loudness normalization → 16-bit WAV.
+//
+// Gentleness is the design rule (Saleh reported the enhanced voice
+// «يقطع» — chopping word onsets and madd tails): defaults are light, the
+// denoiser is blended with the dry signal so quiet voice always survives,
+// gain release is fast and attack slow, frames with clear voice are
+// protected from attenuation, and «بدون معالجة» bypasses everything.
+const PRESETS = [
+    {
+        id: "auto",
+        label: "تحسين تلقائي",
+        hint: "لمسة خفيفة آمنة لا تمسّ الكلمات",
+        settings: { denoise: 20, clarity: 25, warmth: 15, echo: 0, loudness: 40 },
+    },
+    {
+        id: "natural",
+        label: "طبيعي",
+        hint: "صوتك كما هو بتنظيف خفيف، بلا صدى",
+        settings: { denoise: 15, clarity: 15, warmth: 10, echo: 0, loudness: 35 },
+    },
+    {
+        id: "soft",
+        label: "ناعم",
+        hint: "دافئ وهادئ بصدى خفيف جدًا",
+        settings: { denoise: 20, clarity: 10, warmth: 35, echo: 12, loudness: 35 },
+    },
+    {
+        id: "inshad",
+        label: "إنشاد",
+        hint: "رجع أوسع يناسب التجويد المرتّل",
+        settings: { denoise: 15, clarity: 20, warmth: 30, echo: 35, loudness: 40 },
+    },
+    {
+        id: "hall",
+        label: "قاعة",
+        hint: "صدى قاعة واسعة كالمساجد الكبيرة",
+        settings: { denoise: 15, clarity: 18, warmth: 20, echo: 55, loudness: 40 },
+    },
+    {
+        id: "clarity",
+        label: "وضوح",
+        hint: "يبرز الحروف ومخارج الصوت بلطف",
+        settings: { denoise: 30, clarity: 55, warmth: 8, echo: 0, loudness: 45 },
+    },
+    {
+        id: "warmth",
+        label: "دفء",
+        hint: "صوت ممتلئ قريب من الأذن",
+        settings: { denoise: 15, clarity: 12, warmth: 55, echo: 0, loudness: 40 },
+    },
+    {
+        id: "mosque",
+        label: "صدى مسجد",
+        hint: "رجع خفيف كأجواء المسجد",
+        settings: { denoise: 20, clarity: 22, warmth: 25, echo: 30, loudness: 40 },
+    },
+    {
+        id: "none",
+        label: "بدون معالجة",
+        hint: "الصوت الأصلي كما سُجّل تمامًا",
+        settings: { denoise: 0, clarity: 0, warmth: 0, echo: 0, loudness: 0 },
+    },
+];
+/**
+ * «قوة القالب» — one slider that scales a preset's whole balance up or
+ * down without changing its character: خفيف 55% softens every value,
+ * متوازن 100% is the preset as designed, قوي 130% pushes it further.
+ * Values clamp to the sliders' 0..100 range.
+ */
+const STRENGTH_LEVELS = [
+    { label: "خفيف", value: 55 },
+    { label: "متوازن", value: 100 },
+    { label: "قوي", value: 130 },
+];
+const STRENGTH_MIN = 30;
+const STRENGTH_MAX = 130;
+function scaleSettings(base, strengthPercent) {
+    const factor = strengthPercent / 100;
+    const scale = (value) => Math.min(100, Math.max(0, Math.round(value * factor)));
+    return {
+        denoise: scale(base.denoise),
+        clarity: scale(base.clarity),
+        warmth: scale(base.warmth),
+        echo: scale(base.echo),
+        loudness: scale(base.loudness),
+    };
+}
+const TARGET_RATE = 44100;
+async function decodeAudio(data) {
+    const ctx = new OfflineAudioContext(1, 1, TARGET_RATE);
+    const buffer = await ctx.decodeAudioData(data.slice(0));
+    const channels = buffer.numberOfChannels;
+    const length = buffer.length;
+    const samples = new Float32Array(length);
+    for (let c = 0; c < channels; c++) {
+        const channel = buffer.getChannelData(c);
+        for (let i = 0; i < length; i++) {
+            samples[i] = (samples[i] ?? 0) + (channel[i] ?? 0) / channels;
+        }
+    }
+    return { samples, sampleRate: buffer.sampleRate, durationSec: buffer.duration };
+}
+/** Find where the recitation actually starts/ends, skipping silence. */
+function detectTrim(samples, sampleRate) {
+    const duration = samples.length / sampleRate;
+    const frame = Math.floor(sampleRate * 0.02); // 20ms
+    const frames = Math.floor(samples.length / frame);
+    if (frames === 0)
+        return { startSec: 0, endSec: duration };
+    const rms = new Float32Array(frames);
+    let peak = 0;
+    for (let f = 0; f < frames; f++) {
+        let sum = 0;
+        const base = f * frame;
+        for (let i = 0; i < frame; i++) {
+            const v = samples[base + i] ?? 0;
+            sum += v * v;
+        }
+        const value = Math.sqrt(sum / frame);
+        rms[f] = value;
+        if (value > peak)
+            peak = value;
+    }
+    if (peak <= 0)
+        return { startSec: 0, endSec: duration };
+    // Very low threshold + generous padding: a quiet «أعوذ بالله» opening or a
+    // fading final madd must never be trimmed. Keeping a little room silence
+    // is harmless; cutting voice is not.
+    const sorted = Float32Array.from(rms).sort();
+    const floor = sorted[Math.floor(frames * 0.1)] ?? 0;
+    const threshold = Math.min(Math.max(peak * 0.012, floor * 1.6, 0.0015), peak * 0.12);
+    let first = 0;
+    while (first < frames && (rms[first] ?? 0) < threshold)
+        first++;
+    let last = frames - 1;
+    while (last > first && (rms[last] ?? 0) < threshold)
+        last--;
+    let startSec = Math.max(0, (first * frame) / sampleRate - 0.6);
+    let endSec = Math.min(duration, ((last + 1) * frame) / sampleRate + 0.8);
+    // If the detected trim is small, keep the whole recording untouched.
+    if (startSec < 0.8)
+        startSec = 0;
+    if (duration - endSec < 0.8)
+        endSec = duration;
+    return { startSec, endSec };
+}
+// ---------------------------------------------------------------- FFT ----
+function fft(re, im, inverse) {
+    const n = re.length;
+    for (let i = 1, j = 0; i < n; i++) {
+        let bit = n >> 1;
+        for (; j & bit; bit >>= 1)
+            j ^= bit;
+        j ^= bit;
+        if (i < j) {
+            const tr = re[i] ?? 0;
+            re[i] = re[j] ?? 0;
+            re[j] = tr;
+            const ti = im[i] ?? 0;
+            im[i] = im[j] ?? 0;
+            im[j] = ti;
+        }
+    }
+    for (let len = 2; len <= n; len <<= 1) {
+        const angle = ((inverse ? 2 : -2) * Math.PI) / len;
+        const wRe = Math.cos(angle);
+        const wIm = Math.sin(angle);
+        const half = len >> 1;
+        for (let i = 0; i < n; i += len) {
+            let curRe = 1;
+            let curIm = 0;
+            for (let j = 0; j < half; j++) {
+                const a = i + j;
+                const b = i + j + half;
+                const bRe = (re[b] ?? 0) * curRe - (im[b] ?? 0) * curIm;
+                const bIm = (re[b] ?? 0) * curIm + (im[b] ?? 0) * curRe;
+                re[b] = (re[a] ?? 0) - bRe;
+                im[b] = (im[a] ?? 0) - bIm;
+                re[a] = (re[a] ?? 0) + bRe;
+                im[a] = (im[a] ?? 0) + bIm;
+                const nextRe = curRe * wRe - curIm * wIm;
+                curIm = curRe * wIm + curIm * wRe;
+                curRe = nextRe;
+            }
+        }
+    }
+    if (inverse) {
+        for (let i = 0; i < n; i++) {
+            re[i] = (re[i] ?? 0) / n;
+            im[i] = (im[i] ?? 0) / n;
+        }
+    }
+}
+/**
+ * Spectral noise reduction, tuned to never chop the voice:
+ * - the result is blended with the dry signal (blend grows slower than the
+ *   slider), so at the gentle default most of the original voice passes
+ *   untouched and quiet onsets/madd tails always survive;
+ * - the noise estimate is deliberately under-estimated (×0.75) and the
+ *   per-bin gain floor is high, so attenuation is shallow;
+ * - frames that clearly contain voice get a much higher gain floor
+ *   (voice protection), whatever the spectrum says;
+ * - gain attack is slow and release fast — the opposite of a gate — so a
+ *   word starting after a pause is let through immediately while noise
+ *   reduction eases in gradually;
+ * - 75% overlap (hop 512) keeps every transition smooth (crossfade-like).
+ */
+function spectralDenoise(input, strength) {
+    if (strength <= 0.01 || input.length < 4096)
+        return input;
+    const size = 2048;
+    const hop = 512;
+    const bins = size / 2 + 1;
+    const window = new Float32Array(size);
+    for (let i = 0; i < size; i++) {
+        window[i] = 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / size);
+    }
+    // Pad both ends so the first/last samples get full overlap coverage.
+    const pad = size;
+    const padded = new Float32Array(input.length + pad * 2);
+    padded.set(input, pad);
+    const frameCount = Math.max(1, Math.floor((padded.length - size) / hop) + 1);
+    const re = new Float32Array(size);
+    const im = new Float32Array(size);
+    const loadFrame = (frame) => {
+        const base = frame * hop;
+        for (let i = 0; i < size; i++) {
+            re[i] = (padded[base + i] ?? 0) * (window[i] ?? 0);
+            im[i] = 0;
+        }
+        fft(re, im, false);
+    };
+    // Pass 1: noise estimate from the quietest real frames (the pauses
+    // between verses hold the room tone). Frames overlapping the zero
+    // padding are excluded so digital silence never seeds the estimate.
+    const frameEnergy = new Float32Array(frameCount).fill(Number.POSITIVE_INFINITY);
+    for (let f = 0; f < frameCount; f++) {
+        const center = f * hop + size / 2;
+        if (center < pad || center > pad + input.length)
+            continue;
+        loadFrame(f);
+        let energy = 0;
+        for (let b = 0; b < bins; b++)
+            energy += Math.hypot(re[b] ?? 0, im[b] ?? 0);
+        frameEnergy[f] = energy;
+    }
+    const validEnergies = Array.from(frameEnergy).filter((e) => Number.isFinite(e));
+    validEnergies.sort((a, b) => a - b);
+    const quietThreshold = validEnergies[Math.floor(validEnergies.length * 0.15)] ?? Number.POSITIVE_INFINITY;
+    const noise = new Float32Array(bins);
+    let quietFrames = 0;
+    for (let f = 0; f < frameCount; f++) {
+        if ((frameEnergy[f] ?? Number.POSITIVE_INFINITY) > quietThreshold)
+            continue;
+        loadFrame(f);
+        quietFrames++;
+        for (let b = 0; b < bins; b++) {
+            noise[b] = (noise[b] ?? 0) + Math.hypot(re[b] ?? 0, im[b] ?? 0);
+        }
+    }
+    // Slight under-estimate on purpose: leftover faint room tone is far
+    // better than eating into the voice.
+    let noiseTotal = 0;
+    for (let b = 0; b < bins; b++) {
+        noise[b] = quietFrames > 0 ? ((noise[b] ?? 0) / quietFrames) * 0.85 : 0;
+        noiseTotal += noise[b] ?? 0;
+    }
+    // Pass 2: apply gain + overlap-add.
+    const wet = new Float32Array(padded.length);
+    const weights = new Float32Array(padded.length);
+    const gains = new Float32Array(bins).fill(1);
+    const overSubtract = 1 + strength * 0.3;
+    for (let f = 0; f < frameCount; f++) {
+        loadFrame(f);
+        // Voice protection: if this frame's broadband level is well above the
+        // noise estimate, it holds voice — barely attenuate anything in it.
+        let frameTotal = 0;
+        for (let b = 0; b < bins; b++)
+            frameTotal += Math.hypot(re[b] ?? 0, im[b] ?? 0);
+        const voiceRatio = noiseTotal > 1e-9 ? frameTotal / noiseTotal : 99;
+        const floor = voiceRatio > 4 ? 0.78 : voiceRatio > 2 ? 0.52 : 0.22;
+        for (let b = 0; b < bins; b++) {
+            const mag = Math.hypot(re[b] ?? 0, im[b] ?? 0);
+            const noiseMag = (noise[b] ?? 0) * overSubtract;
+            let target = mag > 1e-9 ? 1 - noiseMag / mag : floor;
+            target = Math.min(1, Math.max(floor, target));
+            const prev = gains[b] ?? 1;
+            // Slow attack (noise eases down), fast release (voice back at once).
+            const coeff = target < prev ? 0.1 : 0.42;
+            const gain = prev + coeff * (target - prev);
+            gains[b] = gain;
+            re[b] = (re[b] ?? 0) * gain;
+            im[b] = (im[b] ?? 0) * gain;
+            if (b > 0 && b < size / 2) {
+                re[size - b] = (re[size - b] ?? 0) * gain;
+                im[size - b] = (im[size - b] ?? 0) * gain;
+            }
+        }
+        fft(re, im, true);
+        const base = f * hop;
+        for (let i = 0; i < size; i++) {
+            const idx = base + i;
+            if (idx >= wet.length)
+                break;
+            const w = window[i] ?? 0;
+            wet[idx] = (wet[idx] ?? 0) + (re[i] ?? 0) * w;
+            weights[idx] = (weights[idx] ?? 0) + w * w;
+        }
+    }
+    // Blend with the dry signal: the slider's lower half stays very safe,
+    // full strength is available only when Saleh pushes it there himself.
+    const blend = Math.pow(Math.min(1, strength), 1.25);
+    const output = new Float32Array(input.length);
+    for (let i = 0; i < input.length; i++) {
+        const idx = i + pad;
+        const w = weights[idx] ?? 0;
+        const denoised = w > 1e-6 ? (wet[idx] ?? 0) / w : (input[i] ?? 0);
+        output[i] = (input[i] ?? 0) * (1 - blend) + denoised * blend;
+    }
+    return output;
+}
+// ------------------------------------------------------------ Rendering ----
+/**
+ * Generated mosque/hall impulse. Also used by the live monitor chain in
+ * App.tsx so what Saleh hears while recording matches the saved render.
+ */
+function makeImpulse(sampleRate, seconds) {
+    const ctx = new OfflineAudioContext(1, 1, sampleRate);
+    const length = Math.floor(sampleRate * seconds);
+    const buffer = ctx.createBuffer(1, length, sampleRate);
+    const data = buffer.getChannelData(0);
+    let low = 0;
+    for (let i = 0; i < length; i++) {
+        const t = i / length;
+        const decay = Math.pow(1 - t, 2.6);
+        const white = Math.random() * 2 - 1;
+        // One-pole low-pass so the tail is soft, like stone walls, not hiss.
+        low += 0.32 * (white - low);
+        data[i] = low * decay;
+    }
+    return buffer;
+}
+/**
+ * Full enhancement render for the trimmed region (denoise already applied
+ * by the caller). With every slider at zero this is a true bypass — the
+ * original samples come back untouched («بدون معالجة»).
+ */
+async function renderEnhanced(source, sampleRate, settings) {
+    if (settings.clarity === 0 &&
+        settings.warmth === 0 &&
+        settings.echo === 0 &&
+        settings.loudness === 0) {
+        return { samples: new Float32Array(source), durationSec: source.length / sampleRate };
+    }
+    const tailSec = settings.echo > 1 ? 1.4 : 0;
+    const totalLength = source.length + Math.floor(tailSec * sampleRate);
+    const ctx = new OfflineAudioContext(1, totalLength, sampleRate);
+    const buffer = ctx.createBuffer(1, source.length, sampleRate);
+    buffer.getChannelData(0).set(source);
+    const src = ctx.createBufferSource();
+    src.buffer = buffer;
+    // EQ gains are deliberately modest — a harsh, over-brightened voice was
+    // part of the «يقطع» complaint.
+    const highpass = ctx.createBiquadFilter();
+    highpass.type = "highpass";
+    highpass.frequency.value = 55;
+    highpass.Q.value = 0.7;
+    const warmthShelf = ctx.createBiquadFilter();
+    warmthShelf.type = "lowshelf";
+    warmthShelf.frequency.value = 180;
+    warmthShelf.gain.value = (settings.warmth / 100) * 4 - 0.5;
+    const mudCut = ctx.createBiquadFilter();
+    mudCut.type = "peaking";
+    mudCut.frequency.value = 300;
+    mudCut.Q.value = 0.9;
+    mudCut.gain.value = -(settings.clarity / 100) * 1.8;
+    const presence = ctx.createBiquadFilter();
+    presence.type = "peaking";
+    presence.frequency.value = 3200;
+    presence.Q.value = 0.85;
+    presence.gain.value = (settings.clarity / 100) * 4.5;
+    const air = ctx.createBiquadFilter();
+    air.type = "highshelf";
+    air.frequency.value = 7200;
+    air.gain.value = (settings.clarity / 100) * 2 - (settings.warmth / 100) * 1;
+    // Slow, shallow compression only — fast attack + high ratio pumped and
+    // chopped syllables. Loudness at zero skips dynamics entirely.
+    const compressor = ctx.createDynamicsCompressor();
+    compressor.threshold.value = -24;
+    compressor.knee.value = 24;
+    compressor.ratio.value = 2.2;
+    compressor.attack.value = 0.03;
+    compressor.release.value = 0.4;
+    const dry = ctx.createGain();
+    dry.gain.value = 1;
+    src.connect(highpass);
+    highpass.connect(warmthShelf);
+    warmthShelf.connect(mudCut);
+    mudCut.connect(presence);
+    presence.connect(air);
+    const dynamicsOut = settings.loudness > 0 ? compressor : air;
+    if (settings.loudness > 0)
+        air.connect(compressor);
+    dynamicsOut.connect(dry);
+    dry.connect(ctx.destination);
+    if (settings.echo > 1) {
+        const convolver = ctx.createConvolver();
+        convolver.buffer = makeImpulse(sampleRate, 2.2);
+        const wet = ctx.createGain();
+        wet.gain.value = (settings.echo / 100) * 0.45;
+        const wetFilter = ctx.createBiquadFilter();
+        wetFilter.type = "lowpass";
+        wetFilter.frequency.value = 3800;
+        dynamicsOut.connect(convolver);
+        convolver.connect(wetFilter);
+        wetFilter.connect(wet);
+        wet.connect(ctx.destination);
+    }
+    src.start();
+    const rendered = await ctx.startRendering();
+    const samples = new Float32Array(rendered.getChannelData(0));
+    // Loudness normalization: aim for a target RMS, never clip the peak.
+    let sumSquares = 0;
+    let peak = 0;
+    for (let i = 0; i < samples.length; i++) {
+        const v = samples[i] ?? 0;
+        sumSquares += v * v;
+        const abs = Math.abs(v);
+        if (abs > peak)
+            peak = abs;
+    }
+    const rms = Math.sqrt(sumSquares / Math.max(1, samples.length));
+    if (settings.loudness > 0 && rms > 1e-6 && peak > 1e-6) {
+        const targetDb = -23 + (settings.loudness / 100) * 7;
+        const targetRms = Math.pow(10, targetDb / 20);
+        // Cap the boost so a quiet recording's room noise is not dragged up,
+        // and never clip the peak.
+        const gain = Math.min(targetRms / rms, 0.89 / peak, 3.2);
+        for (let i = 0; i < samples.length; i++) {
+            samples[i] = (samples[i] ?? 0) * gain;
+        }
+    }
+    // 12ms raised-cosine fades at both ends so a trim landing mid-waveform
+    // never clicks; far too short to touch any word.
+    const fade = Math.min(Math.floor(sampleRate * 0.012), Math.floor(samples.length / 2));
+    for (let i = 0; i < fade; i++) {
+        const g = 0.5 - 0.5 * Math.cos((Math.PI * i) / fade);
+        samples[i] = (samples[i] ?? 0) * g;
+        const tail = samples.length - 1 - i;
+        samples[tail] = (samples[tail] ?? 0) * g;
+    }
+    return { samples, durationSec: samples.length / sampleRate };
+}
+// ----------------------------------------------------------------- WAV ----
+function encodeWav(samples, sampleRate) {
+    const bytesPerSample = 2;
+    const dataSize = samples.length * bytesPerSample;
+    const buffer = new ArrayBuffer(44 + dataSize);
+    const view = new DataView(buffer);
+    const writeText = (offset, text) => {
+        for (let i = 0; i < text.length; i++)
+            view.setUint8(offset + i, text.charCodeAt(i));
+    };
+    writeText(0, "RIFF");
+    view.setUint32(4, 36 + dataSize, true);
+    writeText(8, "WAVE");
+    writeText(12, "fmt ");
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true); // PCM
+    view.setUint16(22, 1, true); // mono
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * bytesPerSample, true);
+    view.setUint16(32, bytesPerSample, true);
+    view.setUint16(34, 16, true);
+    writeText(36, "data");
+    view.setUint32(40, dataSize, true);
+    let offset = 44;
+    for (let i = 0; i < samples.length; i++) {
+        const clamped = Math.max(-1, Math.min(1, samples[i] ?? 0));
+        view.setInt16(offset, clamped < 0 ? clamped * 0x8000 : clamped * 0x7fff, true);
+        offset += 2;
+    }
+    return new Blob([buffer], { type: "audio/wav" });
+}
+/** Normalized peak buckets for drawing the waveform. */
+function computePeaks(samples, count) {
+    const peaks = [];
+    const bucket = Math.max(1, Math.floor(samples.length / count));
+    let max = 0;
+    for (let b = 0; b < count; b++) {
+        let peak = 0;
+        const base = b * bucket;
+        const step = Math.max(1, Math.floor(bucket / 64));
+        for (let i = 0; i < bucket; i += step) {
+            const v = Math.abs(samples[base + i] ?? 0);
+            if (v > peak)
+                peak = v;
+        }
+        peaks.push(peak);
+        if (peak > max)
+            max = peak;
+    }
+    if (max > 0) {
+        for (let i = 0; i < peaks.length; i++)
+            peaks[i] = (peaks[i] ?? 0) / max;
+    }
+    return peaks;
+}
+function formatDuration(totalSeconds) {
+    const seconds = Math.max(0, Math.round(totalSeconds));
+    const m = Math.floor(seconds / 60);
+    const s = seconds % 60;
+    return `${m}:${s.toString().padStart(2, "0")}`;
+}
+function formatSize(bytes) {
+    if (bytes < 1024)
+        return `${bytes} بايت`;
+    if (bytes < 1024 * 1024)
+        return `${(bytes / 1024).toFixed(0)} كيلوبايت`;
+    return `${(bytes / (1024 * 1024)).toFixed(1)} ميغابايت`;
+}
+
+
+      // ------------------------------------------------------------ state ----
+      var phase = "idle"; // idle | recording | paused | editing
+      var starting = false, startingSlow = false, waitSeconds = 0;
+      var waitTimer = 0, startToken = 0, plainFirst = false;
+      var micError = null, micCheck = null;
+      var elapsedMs = 0, level = 0;
+      var recorder = null, stream = null, chunks = [], discard = false;
+      var segmentStart = 0, accumulated = 0, levelRaf = 0, elapsedTimer = 0;
+
+      var baseSettings = Object.assign({}, PRESETS[0].settings);
+      var strength = 100, presetId = "auto";
+      function settings() { return scaleSettings(baseSettings, strength); }
+
+      var monitorOn = false, monitorMuted = false, monitorVolume = 70, monitorFailed = false;
+      var monitorNodes = null;
+
+      var decoded = null, sourceLabel = "", trim = { start: 0, end: 0 };
+      var enhanced = null, rendering = false, compare = "after";
+      var denoiseCache = null, enhanceTimer = 0, enhanceSeq = 0;
+      var previewCtx = null, previewSource = null, previewStartedAt = 0, previewOffset = 0;
+      var previewPlaying = false, previewPos = 0, previewTimer = 0;
+      var peaks = [];
+      var saving = false;
+
+      var mushaf = {
+        number: 1, highlighted: 1, fontSize: 32, night: false,
+        pickerOpen: false, expanded: true, ayahs: [], loading: false, error: false,
+        cache: new Map(),
+      };
+
+      var library = [], librarySearch = "", playingId = null;
+      var libraryAudio = null, libraryPos = 0, libraryDur = 0, libraryTimer = 0;
+      var editingId = null, confirmDeleteId = null, nextEntryId = 1;
+
+      var dateFormatter = new Intl.DateTimeFormat("ar-SA-u-ca-gregory", {
+        weekday: "long", day: "numeric", month: "long", year: "numeric",
+        hour: "numeric", minute: "2-digit",
+      });
+
+      function isRecording() { return phase === "recording" || phase === "paused"; }
+      function trimLength() { return Math.max(0, trim.end - trim.start); }
+      function previewDuration() {
+        return compare === "after" && enhanced ? enhanced.durationSec : trimLength();
+      }
+
+      function setNotice(text) {
+        $("notice-text").textContent = text || "";
+        $("notice").classList.toggle("hidden", !text);
+      }
+      $("notice-close").addEventListener("click", function () { setNotice(""); });
+
+      function setRangeFill(input) {
+        var min = Number(input.min), max = Number(input.max), val = Number(input.value);
+        var pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+        input.style.setProperty("--fill", pct + "%");
+      }
+
+      // --------------------------------------------------- settings UI ----
+      var LIVE_FIELDS = [
+        { key: "clarity", label: "وضوح الصوت" },
+        { key: "warmth", label: "دفء الصوت" },
+        { key: "echo", label: "صدى المسجد" },
+        { key: "loudness", label: "علو الصوت" },
+      ];
+      var EDITOR_FIELDS = [
+        { key: "denoise", label: "إزالة ضوضاء الخلفية", hint: "المروحة وهمهمة الغرفة — خفّفها إن لاحظت تقطيعًا" },
+        { key: "clarity", label: "وضوح الصوت", hint: "إبراز الحروف ومخارجها" },
+        { key: "warmth", label: "دفء الصوت", hint: "امتلاء وقرب من الأذن" },
+        { key: "echo", label: "صدى المسجد", hint: "رجع خفيف كأجواء المسجد" },
+        { key: "loudness", label: "علو الصوت", hint: "مستوى الصوت النهائي المتوازن" },
+      ];
+      var sliderRefs = {}; // key -> [{input, valueEl}]
+
+      function buildSliders(containerId, fields, suffix) {
+        var container = $(containerId);
+        container.innerHTML = fields.map(function (f) {
+          return '<label class="slider-field"><span class="slider-head">' + f.label +
+            '<span dir="ltr" class="dim" data-slider-value="' + f.key + '" style="font-variant-numeric:tabular-nums">0%</span></span>' +
+            '<input type="range" class="studio-range" min="0" max="100" step="1" value="0" data-slider="' + f.key +
+            '" aria-label="' + f.label + suffix + '" />' +
+            (f.hint ? '<span class="hint">' + f.hint + "</span>" : "") + "</label>";
+        }).join("");
+        container.querySelectorAll("[data-slider]").forEach(function (input) {
+          var key = input.getAttribute("data-slider");
+          var valueEl = container.querySelector('[data-slider-value="' + key + '"]');
+          (sliderRefs[key] = sliderRefs[key] || []).push({ input: input, valueEl: valueEl });
+          input.addEventListener("input", function () { changeSetting(key, Number(input.value)); });
+        });
+      }
+
+      function buildPresets() {
+        $("live-presets").innerHTML = PRESETS.map(function (p) {
+          return '<button type="button" class="pill-btn" data-preset="' + p.id + '" aria-pressed="false" aria-label="قالب السماع المباشر: ' + p.label + '">' + p.label + "</button>";
+        }).join("");
+        $("editor-presets").innerHTML = PRESETS.map(function (p) {
+          return '<button type="button" class="preset-card" data-preset="' + p.id + '" aria-pressed="false">' +
+            '<span class="label"><span data-preset-check="' + p.id + '"></span>' + p.label + "</span>" +
+            '<span class="hint">' + p.hint + "</span></button>";
+        }).join("");
+        document.querySelectorAll("[data-preset]").forEach(function (btn) {
+          btn.addEventListener("click", function () { applyPreset(btn.getAttribute("data-preset")); });
+        });
+        document.querySelectorAll("[data-strength-levels]").forEach(function (box) {
+          var where = box.getAttribute("data-strength-levels");
+          box.innerHTML = STRENGTH_LEVELS.map(function (l) {
+            return '<button type="button" class="pill-btn" data-strength="' + l.value + '" aria-pressed="false" aria-label="قوة القالب ' +
+              l.label + " " + l.value + "%" + (where === "live" ? " أثناء التسجيل" : "") + '">' +
+              l.label + ' <span dir="ltr" style="font-variant-numeric:tabular-nums">' + l.value + "%</span></button>";
+          }).join("");
+          box.querySelectorAll("[data-strength]").forEach(function (btn) {
+            btn.addEventListener("click", function () { changeStrength(Number(btn.getAttribute("data-strength"))); });
+          });
+        });
+        document.querySelectorAll(".strength-range").forEach(function (input) {
+          input.addEventListener("input", function () { changeStrength(Number(input.value)); });
+        });
+      }
+
+      function strengthWord() { return strength <= 70 ? "خفيف" : strength < 115 ? "متوازن" : "قوي"; }
+
+      function updateSettingsUI() {
+        var s = settings();
+        document.querySelectorAll("[data-preset]").forEach(function (btn) {
+          var selected = btn.getAttribute("data-preset") === presetId;
+          btn.setAttribute("aria-pressed", selected ? "true" : "false");
+          btn.classList.toggle("selected", selected);
+          btn.classList.toggle("unselected", !selected && btn.classList.contains("pill-btn"));
+        });
+        document.querySelectorAll("[data-preset-check]").forEach(function (node) {
+          node.innerHTML = node.getAttribute("data-preset-check") === presetId ? icon("check", "icon-sm gold") : "";
+          node.style.display = "inline-flex";
+        });
+        document.querySelectorAll(".strength-word").forEach(function (n) { n.textContent = strengthWord(); });
+        document.querySelectorAll(".strength-value").forEach(function (n) { n.textContent = strength + "%"; });
+        document.querySelectorAll(".strength-range").forEach(function (input) {
+          input.value = strength;
+          input.disabled = presetId === "none";
+          setRangeFill(input);
+        });
+        document.querySelectorAll("[data-strength]").forEach(function (btn) {
+          var selected = Number(btn.getAttribute("data-strength")) === strength;
+          btn.setAttribute("aria-pressed", selected ? "true" : "false");
+          btn.disabled = presetId === "none";
+          btn.classList.toggle("selected", selected);
+          btn.classList.toggle("unselected", !selected);
+        });
+        $("live-strength-box").classList.toggle("disabled", presetId === "none");
+        $("editor-strength-box").classList.toggle("dimmed", presetId === "none");
+        $("strength-note").textContent = presetId === "none"
+          ? "لا تنطبق على «بدون معالجة» — الصوت الأصلي كما هو."
+          : "تخفّف أو تقوّي تأثير القالب كله دفعة واحدة دون تغيير توازنه، وتبقى ثابتة وأنت تبدّل بين القوالب لتقارن.";
+        $("custom-note").classList.toggle("hidden", presetId !== "custom");
+        Object.keys(sliderRefs).forEach(function (key) {
+          sliderRefs[key].forEach(function (ref) {
+            ref.input.value = s[key];
+            ref.valueEl.textContent = s[key] + "%";
+            setRangeFill(ref.input);
+          });
+        });
+        updatePreviewStatus();
+      }
+
+      function applyPreset(id) {
+        var preset = PRESETS.find(function (p) { return p.id === id; });
+        if (!preset) return;
+        stopPreview(false);
+        presetId = preset.id;
+        baseSettings = Object.assign({}, preset.settings);
+        updateSettingsUI();
+        applyMonitorParams();
+        scheduleEnhance();
+      }
+      function changeSetting(key, value) {
+        stopPreview(false);
+        presetId = "custom";
+        baseSettings[key] = Math.min(100, Math.max(0, Math.round((value * 100) / strength)));
+        updateSettingsUI();
+        applyMonitorParams();
+        scheduleEnhance();
+      }
+      function changeStrength(value) {
+        stopPreview(false);
+        strength = value;
+        updateSettingsUI();
+        applyMonitorParams();
+        scheduleEnhance();
+      }
+
+      // -------------------------------------------------- live monitor ----
+      function applyMonitorParams() {
+        var nodes = monitorNodes;
+        if (!nodes) return;
+        var s = settings(), t = nodes.ctx.currentTime;
+        function ramp(param, value) { param.setTargetAtTime(value, t, 0.03); }
+        var bypass = s.clarity === 0 && s.warmth === 0 && s.echo === 0 && s.loudness === 0;
+        ramp(nodes.highpass.frequency, bypass ? 10 : 55);
+        ramp(nodes.warmth.gain, bypass ? 0 : (s.warmth / 100) * 4 - 0.5);
+        ramp(nodes.mud.gain, bypass ? 0 : -(s.clarity / 100) * 1.8);
+        ramp(nodes.presence.gain, bypass ? 0 : (s.clarity / 100) * 4.5);
+        ramp(nodes.air.gain, bypass ? 0 : (s.clarity / 100) * 2 - (s.warmth / 100) * 1);
+        ramp(nodes.compressor.threshold, bypass ? 0 : -24);
+        ramp(nodes.compressor.ratio, !bypass && s.loudness > 0 ? 2.2 : 1);
+        ramp(nodes.makeup.gain, bypass ? 1 : 0.75 + (s.loudness / 100) * 0.75);
+        ramp(nodes.wet.gain, !bypass && s.echo > 1 ? (s.echo / 100) * 0.45 : 0);
+        ramp(nodes.monitorGain.gain, monitorOn && !monitorMuted ? Math.pow(monitorVolume / 100, 1.5) * 0.9 : 0);
+      }
+
+      function updateMonitorUI() {
+        var sw = $("monitor-switch");
+        sw.classList.toggle("on", monitorOn);
+        sw.setAttribute("aria-checked", monitorOn ? "true" : "false");
+        $("monitor-status").textContent =
+          monitorFailed && isRecording()
+            ? "تعذّر تشغيل السماع المباشر على هذا الجهاز، لكن التسجيل يعمل كالمعتاد وستسمع التحسين بعد الإيقاف."
+            : monitorOn && phase === "recording"
+              ? "تسمع صوتك الآن معدلًا بالقالب المختار. بدّل القالب وعدّل قوته والمنزلقات ويسري فورًا على سماعك، والتسجيل نفسه يبقى خامًا."
+              : monitorOn && phase === "paused"
+                ? "السماع المباشر يعمل أثناء الإيقاف المؤقت أيضًا: جرّب القوالب بصوتك وعدّلها قبل الاستئناف، ولا يُسجَّل شيء الآن."
+                : monitorOn
+                  ? "سيبدأ السماع فور بدء التسجيل. اختر قالبك من الآن، أو بدّله وعدّله أثناء التلاوة وأنت تسمع."
+                  : "فعّله لتسمع صوتك معدلًا وأنت تتلو، وتختار القالب المناسب وتعدّله أثناء التسجيل نفسه.";
+        $("monitor-mute").setAttribute("aria-pressed", monitorMuted ? "true" : "false");
+        $("monitor-mute").setAttribute("aria-label", monitorMuted ? "إلغاء كتم السماع المباشر" : "كتم السماع المباشر");
+        $("monitor-mute-icon").innerHTML = icon(monitorMuted ? "volume-x" : "volume-2");
+        $("monitor-volume-value").textContent = monitorMuted ? "مكتوم" : monitorVolume + "%";
+        var vol = $("monitor-volume");
+        vol.value = monitorVolume;
+        setRangeFill(vol);
+      }
+      $("monitor-switch").addEventListener("click", function () {
+        monitorOn = !monitorOn;
+        updateMonitorUI();
+        applyMonitorParams();
+      });
+      $("monitor-mute").addEventListener("click", function () {
+        monitorMuted = !monitorMuted;
+        updateMonitorUI();
+        applyMonitorParams();
+      });
+      $("monitor-volume").addEventListener("input", function (event) {
+        monitorVolume = Number(event.target.value);
+        if (monitorVolume > 0) monitorMuted = false;
+        updateMonitorUI();
+        applyMonitorParams();
+      });
+
+      // ------------------------------------------------------ recorder ----
+      function buildMeter() {
+        var html = "";
+        for (var i = 0; i < 28; i++) html += '<span style="height:10px"></span>';
+        $("meter").innerHTML = html;
+      }
+      function updateMeter() {
+        var bars = $("meter").children;
+        for (var i = 0; i < bars.length; i++) {
+          var lit = isRecording() && phase === "recording" && level * 28 > i;
+          var height = 22 + Math.round(26 * Math.abs(Math.sin(i * 0.55)));
+          bars[i].style.height = (lit ? height : 10) + "px";
+          bars[i].style.backgroundColor = lit
+            ? i > 22 ? "var(--danger)" : i > 16 ? "var(--gold)" : "var(--accent-soft)"
+            : "var(--border)";
+        }
+      }
+      function updateTimer() {
+        var text = formatDuration(elapsedMs / 1000);
+        $("timer").textContent = text;
+        $("timer").setAttribute("aria-label", "مدة التسجيل " + text);
+        var stickyTime = $("sticky-time");
+        if (stickyTime) {
+          stickyTime.textContent = text;
+          stickyTime.setAttribute("aria-label", "مدة التسجيل " + text);
+        }
+      }
+      function renderRecordControls() {
+        var box = $("record-controls");
+        if (isRecording()) {
+          box.innerHTML =
+            '<button type="button" class="side-btn danger" data-rec="cancel" aria-label="إلغاء التسجيل">' + icon("trash-2", "icon-lg") + "</button>" +
+            '<button type="button" class="big-btn stop' + (phase === "recording" ? " recording-pulse" : "") + '" data-rec="stop" aria-label="إنهاء التسجيل والانتقال إلى التحسين">' + icon("square") + "</button>" +
+            '<button type="button" class="side-btn" data-rec="pause" style="color:var(--accent)" aria-label="' +
+              (phase === "recording" ? "إيقاف مؤقت" : "استئناف التسجيل") + '">' +
+              icon(phase === "recording" ? "pause" : "play", "icon-lg") + "</button>";
+        } else {
+          box.innerHTML =
+            '<button type="button" class="big-btn" data-rec="start" ' + (starting ? "disabled" : "") +
+            ' aria-busy="' + starting + '" aria-label="' + (starting ? "جارٍ فتح الميكروفون" : "بدء تسجيل تلاوة") + '">' +
+            icon(starting ? "loader-circle" : "mic", starting ? "spin" : "") + "</button>";
+        }
+        $("rec-status").textContent = starting
+          ? startingSlow
+            ? "ما زلنا ننتظر رد الميكروفون منذ " + waitSeconds + " ثانية… إن ظهر طلب إذن فاختر «سماح»"
+            : "جارٍ فتح الميكروفون… إن ظهر طلب إذن فاختر «سماح»"
+          : phase === "recording" ? "جارٍ التسجيل… اقرأ على مهلك"
+          : phase === "paused" ? "التسجيل متوقف مؤقتًا"
+          : "اضغط الزر وابدأ التلاوة";
+        $("record-label").textContent = starting
+          ? "جارٍ فتح الميكروفون… " + waitSeconds + " ثانية"
+          : isRecording() ? "إنهاء" : "ابدأ التسجيل";
+        $("cancel-starting").classList.toggle("hidden", !starting);
+        $("mic-check-wrap").classList.toggle("hidden", isRecording());
+        $("upload-row").classList.toggle("hidden", isRecording());
+        $("tip").classList.toggle("hidden", isRecording() || phase === "editing");
+        updateMeter();
+        updateMonitorUI();
+        renderSticky();
+      }
+      $("record-controls").addEventListener("click", function (event) {
+        var btn = event.target.closest("[data-rec]");
+        if (!btn) return;
+        var action = btn.getAttribute("data-rec");
+        if (action === "start") startRecording();
+        else if (action === "stop") stopRecording();
+        else if (action === "cancel") cancelRecording();
+        else if (action === "pause") phase === "recording" ? pauseRecording() : resumeRecording();
+      });
+      $("cancel-starting").addEventListener("click", cancelStarting);
+
+      function renderMicError() {
+        var box = $("mic-error");
+        if (!micError || isRecording()) { box.innerHTML = ""; return; }
+        box.innerHTML =
+          '<div class="mic-error" role="alert"><h3 class="title">' + icon("mic-off", "gold") + esc(micError.title) + "</h3>" +
+          "<ol>" + micError.steps.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ol>" +
+          '<div class="actions">' +
+          '<button type="button" class="pill-btn primary" data-mic-err="retry" ' + (starting ? "disabled" : "") + ">" + icon("mic") + "حاول مرة أخرى</button>" +
+          '<button type="button" class="pill-btn gold-border" data-mic-err="upload">' + icon("upload") + "ارفع تسجيلًا موجودًا</button>" +
+          '<button type="button" class="pill-btn" data-mic-err="check" ' + (micCheck && micCheck.running ? "disabled" : "") + ">" + icon("activity") + "فحص الميكروفون</button>" +
+          "</div>" +
+          (micError.code ? '<p dir="ltr" class="tiny dim" style="margin-top:8px;text-align:start">' + esc(micError.code) + "</p>" : "") +
+          "</div>";
+      }
+      $("mic-error").addEventListener("click", function (event) {
+        var btn = event.target.closest("[data-mic-err]");
+        if (!btn) return;
+        var action = btn.getAttribute("data-mic-err");
+        if (action === "retry") startRecording();
+        else if (action === "upload") $("file-input").click();
+        else if (action === "check") runMicCheck();
+      });
+
+      function renderMicCheck() {
+        var btn = $("mic-check-btn");
+        var running = Boolean(micCheck && micCheck.running);
+        btn.disabled = running || starting;
+        $("mic-check-icon").innerHTML = icon(running ? "loader-circle" : "activity", running ? "spin" : "");
+        $("mic-check-label").textContent = running ? "جارٍ فحص الميكروفون…" : "فحص الميكروفون";
+        var box = $("mic-check-result");
+        if (!micCheck || micCheck.lines.length === 0) { box.innerHTML = ""; return; }
+        box.innerHTML =
+          '<div class="mic-check-result" role="status" aria-label="نتيجة فحص الميكروفون"><ul>' +
+          micCheck.lines.map(function (line) {
+            var mark = line.ok === true
+              ? '<span class="gold" style="color:var(--accent-soft)">' + icon("check", "icon-sm") + "</span>"
+              : line.ok === false
+                ? '<span class="danger">' + icon("x", "icon-sm") + "</span>"
+                : '<span class="gold">' + icon("activity", "icon-sm") + "</span>";
+            return "<li>" + mark + "<span><strong>" + esc(line.label) + ":</strong> " + esc(line.value) + "</span></li>";
+          }).join("") + "</ul>" +
+          (!micCheck.running
+            ? '<p class="tiny dim" style="margin-top:8px">إن بقي التسجيل لا يعمل، صوّر نتيجة هذا الفحص وأرسلها لنور، والسطر الذي بجانبه ✕ هو سبب المنع.</p>'
+            : "") + "</div>";
+      }
+      $("mic-check-btn").addEventListener("click", runMicCheck);
+
+      function micPolicyBlocked() {
+        var policy = document.permissionsPolicy || document.featurePolicy;
+        try { return Boolean(policy && policy.allowsFeature && policy.allowsFeature("microphone") === false); }
+        catch (e) { return false; }
+      }
+      function micPermissionState() {
+        if (!navigator.permissions || !navigator.permissions.query) return Promise.resolve("غير معروف");
+        return navigator.permissions.query({ name: "microphone" })
+          .then(function (status) { return status.state; })
+          .catch(function () { return "غير معروف"; });
+      }
+      function describeMicError(error) {
+        var name = error && error.name ? error.name : "";
+        if (name === "MicTimeoutError") {
+          return {
+            title: "لم يصل رد من طلب الميكروفون",
+            steps: [
+              "إن ظهر طلب إذن أعلى الصفحة فاختر «سماح»، ثم اضغط زر التسجيل من جديد.",
+              "تأكد أن الميكروفون ليس مكتومًا من زر الكتم في لوحة المفاتيح أو السماعة، وأنه موصول بالكمبيوتر.",
+              "أغلق المتصفح إغلاقًا كاملًا ثم افتحه من جديد وارجع لهذه الصفحة وحاول، أو ارفع تسجيلًا موجودًا من الزر أسفل.",
+            ],
+            code: name,
+          };
+        }
+        if (name === "NotAllowedError" || name === "SecurityError") {
+          return {
+            title: "الميكروفون محجوب: لم يُسمح للاستوديو باستخدامه",
+            steps: [
+              "إن ظهر طلب إذن أعلى الصفحة فاختر «سماح»، ثم اضغط زر التسجيل من جديد.",
+              "من المتصفح (كروم أو إيدج): اضغط أيقونة الضبط يسار شريط العنوان ← «إعدادات الموقع» ← الميكروفون ← اختر «سماح»، ثم حدّث الصفحة واضغط زر التسجيل.",
+              "على ويندوز: الإعدادات ← الخصوصية والأمان ← الميكروفون، وفعّل «الوصول إلى الميكروفون» و«السماح لتطبيقات سطح المكتب بالوصول إلى الميكروفون» ومفتاح المتصفح نفسه.",
+              "أو ارفع تسجيلًا موجودًا من الزر أسفل.",
+            ],
+            code: name,
+          };
+        }
+        if (name === "NotFoundError" || name === "OverconstrainedError") {
+          return {
+            title: "لم نجد ميكروفونًا على هذا الجهاز",
+            steps: [
+              "تأكد أن الميكروفون أو السماعة موصولة بالكمبيوتر وليست مكتومة من زرها.",
+              "على ويندوز: الإعدادات ← النظام ← الصوت، واختر الميكروفون الصحيح في «الإدخال».",
+              "أو ارفع تسجيلًا موجودًا من الزر أسفل.",
+            ],
+            code: name,
+          };
+        }
+        if (name === "NotReadableError" || name === "AbortError") {
+          return {
+            title: "الميكروفون مشغول أو لا يستجيب",
+            steps: [
+              "أغلق أي برنامج آخر يستخدم الميكروفون الآن (مكالمة أو اجتماع)، ثم حاول من جديد.",
+              "على ويندوز: الإعدادات ← الخصوصية والأمان ← الميكروفون، وتأكد أن الوصول مفعّل.",
+              "أو ارفع تسجيلًا موجودًا من الزر أسفل.",
+            ],
+            code: name,
+          };
+        }
+        return {
+          title: "تعذّر فتح الميكروفون",
+          steps: [
+            "تأكد من إذن الميكروفون في ويندوز: الإعدادات ← الخصوصية والأمان ← الميكروفون.",
+            "ثم اضغط زر التسجيل من جديد، أو ارفع تسجيلًا موجودًا من الزر أسفل.",
+          ],
+          code: name || undefined,
+        };
+      }
+
+      function openMicrophone(constraints, token) {
+        var request = navigator.mediaDevices.getUserMedia(constraints);
+        var settled = false;
+        request.then(function (late) {
+          if (settled || token !== startToken) late.getTracks().forEach(function (t) { t.stop(); });
+        }, function () {});
+        return new Promise(function (resolve, reject) {
+          var timer = window.setTimeout(function () {
+            settled = true;
+            var error = new Error("microphone request timed out");
+            error.name = "MicTimeoutError";
+            reject(error);
+          }, 12000);
+          request.then(function (s) {
+            window.clearTimeout(timer);
+            if (settled) return;
+            settled = true;
+            if (token !== startToken) {
+              var error = new Error("microphone wait cancelled");
+              error.name = "MicCancelledError";
+              reject(error);
+              return;
+            }
+            resolve(s);
+          }, function (error) {
+            window.clearTimeout(timer);
+            if (settled) return;
+            settled = true;
+            reject(error instanceof Error ? error : new Error(String(error)));
+          });
+        });
+      }
+
+      function cancelStarting() {
+        startToken += 1;
+        window.clearInterval(waitTimer);
+        starting = false; startingSlow = false; waitSeconds = 0;
+        setNotice("أُلغي انتظار الميكروفون. اضغط زر التسجيل للمحاولة من جديد متى شئت.");
+        renderRecordControls();
+        renderMicCheck();
+      }
+
+      function cleanupStream() {
+        cancelAnimationFrame(levelRaf);
+        window.clearInterval(elapsedTimer);
+        if (monitorNodes) {
+          var ctx = monitorNodes.ctx;
+          monitorNodes = null;
+          ctx.close().catch(function () {});
+        }
+        if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
+        stream = null;
+        recorder = null;
+        level = 0;
+        updateMeter();
+      }
+
+      async function startRecording() {
+        if (starting || isRecording()) return;
+        setNotice("");
+        micError = null;
+        monitorFailed = false;
+        renderMicError();
+        var token = startToken + 1;
+        startToken = token;
+        starting = true; startingSlow = false; waitSeconds = 0;
+        window.clearInterval(waitTimer);
+        var waitStartedAt = performance.now();
+        waitTimer = window.setInterval(function () {
+          if (token === startToken) {
+            waitSeconds = Math.floor((performance.now() - waitStartedAt) / 1000);
+            renderRecordControls();
+          }
+        }, 500);
+        var slowTimer = window.setTimeout(function () {
+          if (token === startToken) { startingSlow = true; renderRecordControls(); }
+        }, 6000);
+        renderRecordControls();
+        renderMicCheck();
+        var opened = null;
+        try {
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+            micError = {
+              title: "هذا المتصفح لا يدعم التسجيل من هنا",
+              steps: [
+                "افتح رابط هذه النسخة من متصفح حديث على الكمبيوتر مثل كروم أو إيدج.",
+                "أو ارفع تسجيلًا موجودًا من الزر أسفل، وسيعمل التحسين والتنزيل كالمعتاد.",
+              ],
+            };
+            renderMicError();
+            window.setTimeout(function () { $("recorder").scrollIntoView({ behavior: "smooth", block: "center" }); }, 60);
+            return;
+          }
+          if (micPolicyBlocked()) {
+            micError = {
+              title: "هذه الصفحة ممنوعة من الوصول إلى الميكروفون",
+              steps: [
+                "أنت تفتح الاستوديو الآن داخل إطار يمنع الميكروفون، فلا تنفع إعدادات ويندوز هنا وحدها.",
+                "افتح رابط هذه النسخة المستقلة مباشرة في متصفح الكمبيوتر (كروم أو إيدج) خارج أي تطبيق، ثم اضغط زر التسجيل واختر «سماح» عند طلب الإذن.",
+                "أو ارفع تسجيلًا موجودًا من الزر أسفل، وسيعمل التحسين والتنزيل كالمعتاد.",
+              ],
+              code: "PermissionsPolicy: microphone not allowed in this frame",
+            };
+            renderMicError();
+            window.setTimeout(function () { $("recorder").scrollIntoView({ behavior: "smooth", block: "center" }); }, 60);
+            return;
+          }
+          var detailed = { audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: { ideal: 1 }, sampleRate: { ideal: 48000 } } };
+          var plain = { audio: true };
+          var attempts = plainFirst ? [plain, detailed] : [detailed, plain];
+          var lastError = null;
+          for (var a = 0; a < attempts.length; a++) {
+            try { opened = await openMicrophone(attempts[a], token); break; }
+            catch (attemptError) {
+              lastError = attemptError;
+              var errName = attemptError && attemptError.name ? attemptError.name : "";
+              if (errName === "NotAllowedError" || errName === "SecurityError" || errName === "MicCancelledError" || errName === "MicTimeoutError") {
+                throw attemptError;
+              }
+            }
+          }
+          if (!opened) throw lastError || new Error("microphone unavailable");
+          plainFirst = false;
+          stream = opened;
+          var mimeType = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"]
+            .find(function (type) { return MediaRecorder.isTypeSupported(type); });
+          try {
+            recorder = new MediaRecorder(stream, mimeType ? { mimeType: mimeType, audioBitsPerSecond: 192000 } : undefined);
+          } catch (e) {
+            recorder = new MediaRecorder(stream);
+          }
+          chunks = [];
+          discard = false;
+          recorder.ondataavailable = function (event) {
+            if (event.data.size > 0) chunks.push(event.data);
+          };
+          recorder.onerror = function () {
+            cleanupStream();
+            phase = "idle";
+            micError = {
+              title: "توقف التسجيل بسبب مشكلة في الميكروفون",
+              steps: ["اضغط زر التسجيل وحاول من جديد، أو ارفع تسجيلًا موجودًا من الزر أسفل."],
+            };
+            renderMicError();
+            renderRecordControls();
+          };
+          recorder.onstop = async function () {
+            var blob = new Blob(chunks, { type: recorder && recorder.mimeType ? recorder.mimeType : "audio/webm" });
+            cleanupStream();
+            if (discard) {
+              phase = "idle";
+              elapsedMs = 0;
+              updateTimer();
+              renderRecordControls();
+              return;
+            }
+            try {
+              var audio = await decodeAudio(await blob.arrayBuffer());
+              if (audio.durationSec < 0.5) {
+                setNotice("التسجيل قصير جدًا، سجّل من جديد");
+                phase = "idle";
+                elapsedMs = 0;
+                updateTimer();
+                renderRecordControls();
+                return;
+              }
+              enterEditor(audio, "تسجيل جديد");
+            } catch (e) {
+              setNotice("تعذّرت قراءة التسجيل، حاول مرة أخرى");
+              phase = "idle";
+              renderRecordControls();
+            }
+          };
+          recorder.start(250);
+          accumulated = 0;
+          segmentStart = performance.now();
+          elapsedMs = 0;
+          phase = "recording";
+          updateTimer();
+          window.clearInterval(elapsedTimer);
+          elapsedTimer = window.setInterval(function () {
+            if (phase === "recording") {
+              elapsedMs = accumulated + (performance.now() - segmentStart);
+              updateTimer();
+            }
+          }, 200);
+          renderRecordControls();
+          renderMicError();
+
+          try {
+            var ctx = new AudioContext();
+            ctx.resume().catch(function () {});
+            var source = ctx.createMediaStreamSource(stream);
+            var analyser = ctx.createAnalyser();
+            analyser.fftSize = 2048;
+            source.connect(analyser);
+            var data = new Float32Array(analyser.fftSize);
+            var lastShown = 0;
+            var tick = function () {
+              analyser.getFloatTimeDomainData(data);
+              var sum = 0;
+              for (var i = 0; i < data.length; i++) sum += data[i] * data[i];
+              var rms = Math.sqrt(sum / data.length);
+              var value = Math.min(1, rms * 3.4);
+              var now = performance.now();
+              if (now - lastShown > 70) {
+                lastShown = now;
+                level = recorder && recorder.state === "paused" ? 0 : value;
+                updateMeter();
+              }
+              levelRaf = requestAnimationFrame(tick);
+            };
+            tick();
+
+            function biquad(type, freq, q) {
+              var f = ctx.createBiquadFilter();
+              f.type = type; f.frequency.value = freq; if (q) f.Q.value = q;
+              return f;
+            }
+            var highpass = biquad("highpass", 55, 0.7);
+            var warmthF = biquad("lowshelf", 180);
+            var mud = biquad("peaking", 300, 0.9);
+            var presence = biquad("peaking", 3200, 0.85);
+            var air = biquad("highshelf", 7200);
+            var compressor = ctx.createDynamicsCompressor();
+            compressor.threshold.value = -24; compressor.knee.value = 24;
+            compressor.ratio.value = 2.2; compressor.attack.value = 0.03; compressor.release.value = 0.4;
+            var makeup = ctx.createGain();
+            var monitorGain = ctx.createGain();
+            monitorGain.gain.value = 0;
+            var limiter = ctx.createDynamicsCompressor();
+            limiter.threshold.value = -14; limiter.knee.value = 6;
+            limiter.ratio.value = 12; limiter.attack.value = 0.003; limiter.release.value = 0.25;
+
+            source.connect(highpass);
+            highpass.connect(warmthF); warmthF.connect(mud); mud.connect(presence);
+            presence.connect(air); air.connect(compressor); compressor.connect(makeup);
+            makeup.connect(monitorGain);
+
+            var convolver = ctx.createConvolver();
+            convolver.buffer = makeImpulse(ctx.sampleRate, 2.2);
+            var wetFilter = biquad("lowpass", 3800);
+            var wet = ctx.createGain();
+            wet.gain.value = 0;
+            makeup.connect(convolver); convolver.connect(wetFilter);
+            wetFilter.connect(wet); wet.connect(monitorGain);
+
+            monitorGain.connect(limiter);
+            limiter.connect(ctx.destination);
+
+            monitorNodes = {
+              ctx: ctx, highpass: highpass, warmth: warmthF, mud: mud,
+              presence: presence, air: air, compressor: compressor,
+              makeup: makeup, wet: wet, monitorGain: monitorGain,
+            };
+            applyMonitorParams();
+          } catch (e) {
+            monitorFailed = true;
+            updateMonitorUI();
+          }
+        } catch (error) {
+          if (opened) opened.getTracks().forEach(function (t) { t.stop(); });
+          stream = null;
+          recorder = null;
+          var name = error && error.name ? error.name : "";
+          if (name === "MicTimeoutError") plainFirst = true;
+          if (name !== "MicCancelledError" && token === startToken) {
+            micError = describeMicError(error);
+            renderMicError();
+            window.setTimeout(function () { $("recorder").scrollIntoView({ behavior: "smooth", block: "center" }); }, 60);
+          }
+        } finally {
+          window.clearTimeout(slowTimer);
+          window.clearInterval(waitTimer);
+          if (token === startToken) {
+            starting = false; startingSlow = false; waitSeconds = 0;
+            renderRecordControls();
+            renderMicCheck();
+          }
+        }
+      }
+
+      async function runMicCheck() {
+        if ((micCheck && micCheck.running) || starting || isRecording()) return;
+        var lines = [];
+        function push(label, value, ok) {
+          lines.push({ label: label, value: value, ok: ok });
+          micCheck = { running: true, lines: lines.slice() };
+          renderMicCheck();
+        }
+        micCheck = { running: true, lines: [] };
+        renderMicCheck();
+        push("اتصال آمن للصفحة", window.isSecureContext ? "نعم" : "لا — الميكروفون يحتاج اتصالًا آمنًا", window.isSecureContext);
+        var hasMedia = Boolean(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+        push("واجهة الميكروفون في المتصفح", hasMedia ? "متوفرة" : "غير متوفرة", hasMedia);
+        push("مسجّل الصوت في المتصفح", typeof MediaRecorder !== "undefined" ? "متوفر" : "غير متوفر", typeof MediaRecorder !== "undefined");
+        var blocked = micPolicyBlocked();
+        push("سماح إطار الصفحة بالميكروفون", blocked ? "ممنوع من إطار العرض نفسه" : "مسموح", !blocked);
+        var permission = await micPermissionState();
+        push("حالة إذن الميكروفون",
+          permission === "granted" ? "مسموح"
+            : permission === "denied" ? "مرفوض — غيّره من إعدادات الموقع في المتصفح"
+            : permission === "prompt" ? "سيُطلب عند الضغط — اختر «سماح»"
+            : permission,
+          permission === "granted" ? true : permission === "denied" ? false : null);
+        try {
+          var devices = await navigator.mediaDevices.enumerateDevices();
+          var mics = devices.filter(function (d) { return d.kind === "audioinput"; });
+          push("الميكروفونات المكتشفة", mics.length > 0 ? String(mics.length) : "لا شيء — تحقق من التوصيل", mics.length > 0);
+        } catch (e) {
+          push("الميكروفونات المكتشفة", "تعذّر الفحص", null);
+        }
+        if (hasMedia && !blocked) {
+          try {
+            var checkStream = await Promise.race([
+              navigator.mediaDevices.getUserMedia({ audio: true }),
+              new Promise(function (_, reject) {
+                window.setTimeout(function () {
+                  var error = new Error("mic check timed out");
+                  error.name = "MicTimeoutError";
+                  reject(error);
+                }, 8000);
+              }),
+            ]);
+            var label = checkStream.getAudioTracks()[0] ? checkStream.getAudioTracks()[0].label : "";
+            checkStream.getTracks().forEach(function (t) { t.stop(); });
+            push("فتح الميكروفون فعليًا", label ? "نجح: " + label : "نجح", true);
+          } catch (error) {
+            push("فتح الميكروفون فعليًا", "فشل: " + (error && error.name ? error.name : "خطأ غير معروف"), false);
+          }
+        }
+        micCheck = { running: false, lines: lines.slice() };
+        renderMicCheck();
+      }
+
+      function pauseRecording() {
+        if (!recorder || recorder.state !== "recording") return;
+        recorder.pause();
+        accumulated += performance.now() - segmentStart;
+        elapsedMs = accumulated;
+        level = 0;
+        phase = "paused";
+        updateTimer();
+        renderRecordControls();
+      }
+      function resumeRecording() {
+        if (!recorder || recorder.state !== "paused") return;
+        recorder.resume();
+        segmentStart = performance.now();
+        phase = "recording";
+        renderRecordControls();
+      }
+      function stopRecording() { if (recorder) recorder.stop(); }
+      function cancelRecording() {
+        discard = true;
+        if (recorder) recorder.stop();
+      }
+
+      $("upload-btn").addEventListener("click", function () { $("file-input").click(); });
+      $("file-input").addEventListener("change", async function (event) {
+        var file = event.target.files && event.target.files[0];
+        event.target.value = "";
+        if (!file) return;
+        setNotice("");
+        micError = null;
+        renderMicError();
+        try {
+          var audio = await decodeAudio(await file.arrayBuffer());
+          if (audio.durationSec < 0.5) {
+            setNotice("هذا الملف قصير جدًا أو لا يحمل صوتًا");
+            return;
+          }
+          enterEditor(audio, file.name);
+        } catch (e) {
+          setNotice("تعذّرت قراءة هذا الملف. جرّب ملفًا صوتيًا بصيغة MP3 أو WAV أو M4A.");
+        }
+      });
+
+      // -------------------------------------------------------- editor ----
+      function enterEditor(audio, label) {
+        stopPreview(true);
+        decoded = audio;
+        sourceLabel = label;
+        var detected = detectTrim(audio.samples, audio.sampleRate);
+        trim = { start: detected.startSec, end: detected.endSec };
+        compare = "after";
+        enhanced = null;
+        denoiseCache = null;
+        peaks = computePeaks(audio.samples, 72);
+        var meta = SURAHS_META[mushaf.number - 1];
+        $("surah-input").value = meta ? meta.name : "";
+        $("verses-input").value = mushaf.highlighted > 1 ? "من الآية " + toArabicNumerals(mushaf.highlighted) : "";
+        $("note-input").value = "";
+        $("surah-error").classList.add("hidden");
+        $("save-error").classList.add("hidden");
+        phase = "editing";
+        mushaf.expanded = false;
+        updateMushafVisibility();
+        $("recorder").classList.add("hidden");
+        $("tip").classList.add("hidden");
+        $("editor").classList.remove("hidden");
+        $("editor-source").innerHTML = esc(label) + ' · <span dir="ltr">' + formatDuration(audio.durationSec) + "</span>";
+        buildWaveform();
+        updateTrimUI();
+        updateCompareUI();
+        updateSettingsUI();
+        updatePreviewUI();
+        renderSticky();
+        scheduleEnhance();
+        window.setTimeout(function () { $("editor").scrollIntoView({ behavior: "smooth", block: "start" }); }, 80);
+      }
+      function exitEditor() {
+        stopPreview(true);
+        decoded = null;
+        enhanced = null;
+        phase = "idle";
+        elapsedMs = 0;
+        updateTimer();
+        $("editor").classList.add("hidden");
+        $("recorder").classList.remove("hidden");
+        renderRecordControls();
+      }
+      $("discard-btn").addEventListener("click", function () {
+        if (saving) return;
+        exitEditor();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      function buildWaveform() {
+        $("waveform-bars").innerHTML = peaks.map(function (peak) {
+          return '<span style="height:' + Math.max(6, peak * 88) + '%"></span>';
+        }).join("");
+        updateWaveform();
+      }
+      function updateWaveform() {
+        if (!decoded) return;
+        var bars = $("waveform-bars").children;
+        for (var i = 0; i < bars.length; i++) {
+          var at = (i / bars.length) * decoded.durationSec;
+          bars[i].classList.toggle("inside", at >= trim.start && at <= trim.end);
+        }
+        var pos = trim.start + Math.min(previewPos, trimLength());
+        $("waveform-playhead").style.right = (decoded.durationSec > 0 ? (pos / decoded.durationSec) * 100 : 0) + "%";
+      }
+      $("waveform").addEventListener("click", function (event) {
+        if (!decoded) return;
+        var rect = event.currentTarget.getBoundingClientRect();
+        var ratio = 1 - (event.clientX - rect.left) / rect.width;
+        var target = Math.min(Math.max(ratio * decoded.durationSec - trim.start, 0), Math.max(0, trimLength() - 0.05));
+        previewOffset = target;
+        previewPos = target;
+        if (previewPlaying) playPreview(target, compare);
+        updatePreviewUI();
+      });
+
+      function updateTrimUI() {
+        if (!decoded) return;
+        var startInput = $("trim-start"), endInput = $("trim-end");
+        startInput.max = Math.max(0, trim.end - 0.5);
+        startInput.value = trim.start;
+        endInput.min = trim.start + 0.5;
+        endInput.max = decoded.durationSec;
+        endInput.value = trim.end;
+        setRangeFill(startInput);
+        setRangeFill(endInput);
+        $("trim-start-value").textContent = formatDuration(trim.start);
+        $("trim-end-value").textContent = formatDuration(trim.end);
+        $("trim-length").textContent = formatDuration(trimLength());
+        updateWaveform();
+        updatePreviewUI();
+      }
+      $("trim-start").addEventListener("input", function (event) {
+        stopPreview(true);
+        trim.start = Number(event.target.value);
+        updateTrimUI();
+        scheduleEnhance();
+      });
+      $("trim-end").addEventListener("input", function (event) {
+        stopPreview(true);
+        trim.end = Number(event.target.value);
+        updateTrimUI();
+        scheduleEnhance();
+      });
+
+      function scheduleEnhance() {
+        if (!decoded || phase !== "editing") return;
+        var seq = ++enhanceSeq;
+        rendering = true;
+        updatePreviewStatus();
+        window.clearTimeout(enhanceTimer);
+        enhanceTimer = window.setTimeout(function () {
+          renderNow().then(function (result) {
+            if (seq !== enhanceSeq) return;
+            enhanced = result;
+            rendering = false;
+            updatePreviewUI();
+          }).catch(function () {
+            if (seq !== enhanceSeq) return;
+            rendering = false;
+            setNotice("تعذّر تحسين الصوت، جرّب تقليل إزالة الضوضاء");
+            updatePreviewUI();
+          });
+        }, 350);
+      }
+      async function renderNow() {
+        await new Promise(function (resolve) { requestAnimationFrame(resolve); });
+        var s = settings();
+        var startSample = Math.floor(trim.start * decoded.sampleRate);
+        var endSample = Math.floor(trim.end * decoded.sampleRate);
+        var slice = decoded.samples.slice(startSample, endSample);
+        var working = slice;
+        if (s.denoise > 0) {
+          var key = s.denoise + "|" + trim.start.toFixed(2) + "|" + trim.end.toFixed(2) + "|" + decoded.samples.length;
+          if (denoiseCache && denoiseCache.key === key) {
+            working = denoiseCache.samples;
+          } else {
+            working = spectralDenoise(slice, s.denoise / 100);
+            denoiseCache = { key: key, samples: working };
+          }
+        }
+        return renderEnhanced(working, decoded.sampleRate, s);
+      }
+
+      // ------------------------------------------------------- preview ----
+      function stopPreview(resetPosition) {
+        if (previewSource) {
+          previewSource.onended = null;
+          try { previewSource.stop(); } catch (e) {}
+          previewSource = null;
+        }
+        previewPlaying = false;
+        window.clearInterval(previewTimer);
+        if (resetPosition) { previewOffset = 0; previewPos = 0; }
+        updatePreviewUI();
+      }
+      function playPreview(fromOffset, mode) {
+        if (!decoded) return;
+        stopPreview(false);
+        if (!previewCtx) previewCtx = new AudioContext();
+        var ctx = previewCtx;
+        ctx.resume().catch(function () {});
+        var startSample = Math.floor(trim.start * decoded.sampleRate);
+        var endSample = Math.floor(trim.end * decoded.sampleRate);
+        var samples = mode === "after" && enhanced
+          ? enhanced.samples
+          : decoded.samples.subarray(startSample, endSample);
+        if (samples.length === 0) return;
+        var buffer = ctx.createBuffer(1, samples.length, decoded.sampleRate);
+        buffer.getChannelData(0).set(samples);
+        var source = ctx.createBufferSource();
+        source.buffer = buffer;
+        source.connect(ctx.destination);
+        var offset = Math.min(Math.max(0, fromOffset), Math.max(0, buffer.duration - 0.05));
+        source.onended = function () {
+          if (previewSource === source) {
+            previewSource = null;
+            previewPlaying = false;
+            previewOffset = 0;
+            previewPos = 0;
+            window.clearInterval(previewTimer);
+            updatePreviewUI();
+          }
+        };
+        source.start(0, offset);
+        previewSource = source;
+        previewStartedAt = ctx.currentTime;
+        previewOffset = offset;
+        previewPos = offset;
+        previewPlaying = true;
+        window.clearInterval(previewTimer);
+        previewTimer = window.setInterval(function () {
+          if (!previewCtx) return;
+          previewPos = previewOffset + (previewCtx.currentTime - previewStartedAt);
+          updatePreviewUI();
+        }, 200);
+        updatePreviewUI();
+      }
+      function updatePreviewStatus() {
+        var el = $("preview-status");
+        if (!el) return;
+        el.textContent = rendering
+          ? "جارٍ تحسين الصوت…"
+          : compare === "before"
+            ? "تسمع الآن التسجيل الأصلي قبل أي تحسين"
+            : presetId === "none"
+              ? "تسمع الآن صوتك الأصلي دون أي معالجة"
+              : "تسمع الآن النسخة المحسّنة — بدّل إلى «قبل» لتقارن في نفس الموضع";
+      }
+      function updatePreviewUI() {
+        var dur = decoded ? previewDuration() : 0;
+        var pos = Math.min(previewPos, dur);
+        $("preview-icon").innerHTML = icon(previewPlaying ? "pause" : "play");
+        $("preview-btn").setAttribute("aria-label", previewPlaying ? "إيقاف المعاينة" : "تشغيل المعاينة");
+        var bar = $("preview-progress");
+        bar.setAttribute("aria-valuemax", String(Math.round(dur)));
+        bar.setAttribute("aria-valuenow", String(Math.round(pos)));
+        $("preview-progress-fill").style.width = (dur > 0 ? Math.min(100, (pos / dur) * 100) : 0) + "%";
+        $("preview-time").textContent = formatDuration(pos) + " / " + formatDuration(dur);
+        updatePreviewStatus();
+        updateWaveform();
+      }
+      $("preview-btn").addEventListener("click", function () {
+        if (previewPlaying) {
+          if (previewCtx) {
+            previewOffset += previewCtx.currentTime - previewStartedAt;
+            previewPos = previewOffset;
+          }
+          stopPreview(false);
+        } else {
+          playPreview(previewOffset, compare);
+        }
+      });
+      function updateCompareUI() {
+        $("compare-before").classList.toggle("selected", compare === "before");
+        $("compare-after").classList.toggle("selected", compare === "after");
+        $("compare-before").setAttribute("aria-pressed", compare === "before" ? "true" : "false");
+        $("compare-after").setAttribute("aria-pressed", compare === "after" ? "true" : "false");
+      }
+      function switchCompare(mode) {
+        if (mode === compare) return;
+        compare = mode;
+        updateCompareUI();
+        if (previewPlaying) {
+          var pos = previewCtx
+            ? previewOffset + (previewCtx.currentTime - previewStartedAt)
+            : previewOffset;
+          playPreview(pos, mode);
+        }
+        updatePreviewUI();
+      }
+      $("compare-before").addEventListener("click", function () { switchCompare("before"); });
+      $("compare-after").addEventListener("click", function () { switchCompare("after"); });
+
+      // ---------------------------------------------------- save/share ----
+      function presetLabel() {
+        var preset = PRESETS.find(function (p) { return p.id === presetId; });
+        var name = preset ? preset.label : "ضبط يدوي";
+        return strength !== 100 && presetId !== "none" ? name + " · قوة " + strength + "%" : name;
+      }
+      function fileNameFor(surah, verses) {
+        var base = "تلاوة-سورة-" + surah + (verses ? "-" + verses : "");
+        return base.replace(/[\\/:*?"<>|]/g, "-").replace(/\s+/g, "-") + ".wav";
+      }
+      function downloadBlob(blob, fileName) {
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement("a");
+        link.href = url;
+        link.download = fileName;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      }
+      async function ensureEnhanced() {
+        if (enhanced && !rendering) return enhanced;
+        window.clearTimeout(enhanceTimer);
+        enhanceSeq += 1;
+        rendering = true;
+        updatePreviewStatus();
+        try {
+          enhanced = await renderNow();
+          return enhanced;
+        } finally {
+          rendering = false;
+          updatePreviewUI();
+        }
+      }
+      function setSaving(on) {
+        saving = on;
+        $("save-btn").disabled = on;
+        $("share-btn").disabled = on;
+        $("discard-btn").disabled = on;
+        $("save-icon").innerHTML = icon(on ? "loader-circle" : "download", on ? "spin" : "");
+        $("save-label").textContent = on ? "جارٍ تجهيز التلاوة…" : "تنزيل التلاوة";
+      }
+      $("surah-input").addEventListener("input", function () {
+        $("surah-error").classList.add("hidden");
+      });
+      $("save-btn").addEventListener("click", async function () {
+        if (!decoded || saving) return;
+        var surah = $("surah-input").value.trim();
+        if (!surah) {
+          var err = $("surah-error");
+          err.textContent = "اكتب اسم السورة قبل الحفظ";
+          err.classList.remove("hidden");
+          $("surah-input").focus();
+          return;
+        }
+        $("save-error").classList.add("hidden");
+        setSaving(true);
+        stopPreview(false);
+        try {
+          var result = await ensureEnhanced();
+          var wav = encodeWav(result.samples, decoded.sampleRate);
+          var verses = $("verses-input").value.trim();
+          var entry = {
+            id: nextEntryId++,
+            surah: surah,
+            verses: verses,
+            note: $("note-input").value.trim(),
+            preset: presetLabel(),
+            durationSec: result.durationSec,
+            sizeBytes: wav.size,
+            blob: wav,
+            url: URL.createObjectURL(wav),
+            fileName: fileNameFor(surah, verses),
+            createdAt: Date.now(),
+          };
+          library.unshift(entry);
+          downloadBlob(wav, entry.fileName);
+          setNotice("نُزّلت تلاوة سورة " + surah + " على جهازك، تقبل الله منك");
+          exitEditor();
+          renderLibrary();
+          window.setTimeout(function () { $("library").scrollIntoView({ behavior: "smooth", block: "start" }); }, 120);
+        } catch (e) {
+          var saveErr = $("save-error");
+          saveErr.textContent = "تعذّر تجهيز التلاوة، حاول مرة أخرى. تسجيلك ما زال هنا.";
+          saveErr.classList.remove("hidden");
+        } finally {
+          setSaving(false);
+        }
+      });
+      $("share-btn").addEventListener("click", async function () {
+        if (!decoded || saving) return;
+        var surah = $("surah-input").value.trim() || (SURAHS_META[mushaf.number - 1] || {}).name || "تلاوة";
+        var verses = $("verses-input").value.trim();
+        setSaving(true);
+        stopPreview(false);
+        try {
+          var result = await ensureEnhanced();
+          var wav = encodeWav(result.samples, decoded.sampleRate);
+          var fileName = fileNameFor(surah, verses);
+          var file = new File([wav], fileName, { type: "audio/wav" });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: "تلاوة سورة " + surah + (verses ? " " + verses : "") });
+          } else {
+            downloadBlob(wav, fileName);
+            setNotice("المشاركة المباشرة غير متاحة هنا، نُزّل الملف على جهازك لتشاركه بنفسك");
+          }
+        } catch (e) {
+          if (e && e.name === "AbortError") return;
+          setNotice("تعذّرت مشاركة التلاوة، جرّب التنزيل");
+        } finally {
+          setSaving(false);
+        }
+      });
+
+      // ------------------------------------------------------- library ----
+      function renderLibrary() {
+        var count = $("library-count");
+        count.classList.toggle("hidden", library.length === 0);
+        count.textContent = library.length
+          ? "(" + library.length + " " + (library.length === 1 ? "تلاوة" : "تلاوات") + ")"
+          : "";
+        $("library-search-wrap").classList.toggle("hidden", library.length === 0);
+        var query = normalizeArabic(librarySearch);
+        var visible = query
+          ? library.filter(function (r) { return normalizeArabic(r.surah + " " + r.verses + " " + r.note).includes(query); })
+          : library;
+        var body = $("library-body");
+        if (library.length === 0) {
+          body.innerHTML =
+            '<div class="library-empty">' + icon("book-open") +
+            '<p class="font-quran" style="margin-top:12px;font-size:24px">قائمتك تنتظر أول تلاوة</p>' +
+            '<p class="small dim" style="margin:8px auto 0;max-width:384px;line-height:28px">سجّل سورة تحبها، وحسّن وضوح صوتك، ونزّلها على كمبيوترك. وستظهر هنا أيضًا حتى تغلق الصفحة لتسمعها وتشاركها.</p></div>';
+          return;
+        }
+        if (visible.length === 0) {
+          body.innerHTML = '<p class="dim" style="margin-top:24px;text-align:center">لا تلاوة تطابق «' + esc(librarySearch) + "» في قائمتك.</p>";
+          return;
+        }
+        body.innerHTML = '<ul class="library-list">' + visible.map(function (r) {
+          var isPlaying = playingId === r.id;
+          var isPaused = isPlaying && libraryAudio && libraryAudio.paused;
+          var html = '<li class="recording-card" data-entry="' + r.id + '">' +
+            '<div class="recording-top">' +
+            '<button type="button" class="play-btn" data-lib="play" aria-label="' +
+              (isPlaying && !isPaused ? "إيقاف تلاوة سورة " : "تشغيل تلاوة سورة ") + esc(r.surah) + '">' +
+              icon(isPlaying && !isPaused ? "pause" : "play") + "</button>" +
+            '<div style="flex:1;min-width:0">' +
+            '<p class="recording-title font-quran">سورة ' + esc(r.surah) +
+              (r.verses ? '<span class="verses">' + esc(r.verses) + "</span>" : "") + "</p>" +
+            '<p class="recording-meta">' + esc(dateFormatter.format(new Date(r.createdAt))) +
+              ' · <span dir="ltr" style="font-variant-numeric:tabular-nums">' + formatDuration(r.durationSec) + "</span>" +
+              " · " + formatSize(r.sizeBytes) +
+              (r.preset ? " · تحسين: " + esc(r.preset) : "") + "</p>" +
+            (r.note ? '<p class="recording-note">' + esc(r.note) + "</p>" : "") +
+            (isPlaying
+              ? '<div class="recording-progress"><div class="progress" role="progressbar" aria-label="تقدم تلاوة سورة ' + esc(r.surah) +
+                '" aria-valuemin="0" aria-valuemax="' + Math.round(libraryDur) + '" aria-valuenow="' + Math.round(libraryPos) + '">' +
+                '<div data-lib-progress style="width:' + (libraryDur > 0 ? Math.min(100, (libraryPos / libraryDur) * 100) : 0) + '%"></div></div>' +
+                '<span dir="ltr" class="small dim" data-lib-time style="font-variant-numeric:tabular-nums">' +
+                formatDuration(libraryPos) + " / " + formatDuration(libraryDur) + "</span></div>"
+              : "") +
+            "</div></div>";
+          if (editingId === r.id) {
+            html += '<div class="edit-box">' +
+              '<div><label class="small" style="font-weight:500" for="edit-surah-' + r.id + '">اسم السورة</label>' +
+              '<input id="edit-surah-' + r.id + '" class="text-input" list="surah-list" value="' + esc(r.surah) + '" /></div>' +
+              '<div><label class="small" style="font-weight:500" for="edit-verses-' + r.id + '">الآيات</label>' +
+              '<input id="edit-verses-' + r.id + '" class="text-input" value="' + esc(r.verses) + '" /></div>' +
+              '<div class="wide"><label class="small" style="font-weight:500" for="edit-note-' + r.id + '">ملاحظة</label>' +
+              '<input id="edit-note-' + r.id + '" class="text-input" value="' + esc(r.note) + '" /></div>' +
+              '<div class="actions row">' +
+              '<button type="button" class="pill-btn primary" data-lib="save-edit">' + icon("check") + "حفظ التعديل</button>" +
+              '<button type="button" class="pill-btn dim" data-lib="cancel-edit">إلغاء</button>' +
+              "</div></div>";
+          } else if (confirmDeleteId === r.id) {
+            html += '<div class="delete-box"><p class="small" style="font-weight:500;line-height:24px;margin:0">حذف تلاوة سورة ' + esc(r.surah) +
+              " من قائمة هذه الجلسة؟ الملف المنزّل على جهازك يبقى كما هو.</p>" +
+              '<div class="actions">' +
+              '<button type="button" class="pill-btn delete-confirm" data-lib="confirm-delete">' + icon("trash-2") + "نعم، احذفها</button>" +
+              '<button type="button" class="pill-btn" data-lib="cancel-delete">إبقاؤها</button>' +
+              "</div></div>";
+          } else {
+            html += '<div class="recording-actions">' +
+              '<button type="button" class="pill-btn" data-lib="download" aria-label="تنزيل تلاوة سورة ' + esc(r.surah) + '">' + icon("download", "gold") + "تنزيل</button>" +
+              '<button type="button" class="pill-btn" data-lib="share" aria-label="مشاركة تلاوة سورة ' + esc(r.surah) + '">' + icon("share-2", "gold") + "مشاركة</button>" +
+              '<button type="button" class="pill-btn" data-lib="edit" aria-label="تعديل بيانات تلاوة سورة ' + esc(r.surah) + '">' + icon("pencil", "gold") + "تعديل</button>" +
+              '<button type="button" class="pill-btn danger" data-lib="delete" aria-label="حذف تلاوة سورة ' + esc(r.surah) + '">' + icon("trash-2", "gold") + "حذف</button>" +
+              "</div>";
+          }
+          return html + "</li>";
+        }).join("") + "</ul>";
+      }
+      $("library-search").addEventListener("input", function (event) {
+        librarySearch = event.target.value;
+        renderLibrary();
+      });
+      function stopLibraryTimer() { window.clearInterval(libraryTimer); }
+      function startLibraryTimer() {
+        stopLibraryTimer();
+        libraryTimer = window.setInterval(function () {
+          if (!libraryAudio || playingId === null) return;
+          libraryPos = libraryAudio.currentTime;
+          if (isFinite(libraryAudio.duration) && libraryAudio.duration > 0) libraryDur = libraryAudio.duration;
+          var fill = document.querySelector("[data-lib-progress]");
+          var time = document.querySelector("[data-lib-time]");
+          if (fill) fill.style.width = (libraryDur > 0 ? Math.min(100, (libraryPos / libraryDur) * 100) : 0) + "%";
+          if (time) time.textContent = formatDuration(libraryPos) + " / " + formatDuration(libraryDur);
+        }, 300);
+      }
+      $("library-body").addEventListener("click", async function (event) {
+        var btn = event.target.closest("[data-lib]");
+        if (!btn) return;
+        var card = event.target.closest("[data-entry]");
+        var id = card ? Number(card.getAttribute("data-entry")) : 0;
+        var entry = library.find(function (r) { return r.id === id; });
+        if (!entry) return;
+        var action = btn.getAttribute("data-lib");
+        if (action === "play") {
+          if (!libraryAudio) libraryAudio = new Audio();
+          if (playingId === entry.id) {
+            if (libraryAudio.paused) libraryAudio.play().catch(function () {});
+            else libraryAudio.pause();
+            window.setTimeout(renderLibrary, 60);
+            return;
+          }
+          libraryAudio.src = entry.url;
+          libraryAudio.onended = function () {
+            playingId = null;
+            libraryPos = 0;
+            stopLibraryTimer();
+            renderLibrary();
+          };
+          try {
+            await libraryAudio.play();
+            playingId = entry.id;
+            libraryDur = entry.durationSec;
+            libraryPos = 0;
+            startLibraryTimer();
+          } catch (e) {
+            setNotice("تعذّر تشغيل هذه التلاوة، حاول مرة أخرى");
+          }
+          renderLibrary();
+        } else if (action === "download") {
+          downloadBlob(entry.blob, entry.fileName);
+        } else if (action === "share") {
+          try {
+            var file = new File([entry.blob], entry.fileName, { type: "audio/wav" });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              await navigator.share({ files: [file], title: "تلاوة سورة " + entry.surah + (entry.verses ? " " + entry.verses : "") });
+            } else {
+              downloadBlob(entry.blob, entry.fileName);
+              setNotice("المشاركة المباشرة غير متاحة هنا، نُزّل الملف على جهازك لتشاركه بنفسك");
+            }
+          } catch (e) {
+            if (e && e.name === "AbortError") return;
+            setNotice("تعذّرت مشاركة التلاوة، جرّب التنزيل");
+          }
+        } else if (action === "edit") {
+          editingId = entry.id;
+          confirmDeleteId = null;
+          renderLibrary();
+        } else if (action === "cancel-edit") {
+          editingId = null;
+          renderLibrary();
+        } else if (action === "save-edit") {
+          var surah = $("edit-surah-" + entry.id).value.trim();
+          if (!surah) { $("edit-surah-" + entry.id).focus(); return; }
+          entry.surah = surah;
+          entry.verses = $("edit-verses-" + entry.id).value.trim();
+          entry.note = $("edit-note-" + entry.id).value.trim();
+          entry.fileName = fileNameFor(entry.surah, entry.verses);
+          editingId = null;
+          setNotice("حُفظت التعديلات");
+          renderLibrary();
+        } else if (action === "delete") {
+          confirmDeleteId = entry.id;
+          editingId = null;
+          renderLibrary();
+        } else if (action === "cancel-delete") {
+          confirmDeleteId = null;
+          renderLibrary();
+        } else if (action === "confirm-delete") {
+          if (playingId === entry.id && libraryAudio) {
+            libraryAudio.pause();
+            playingId = null;
+            stopLibraryTimer();
+          }
+          URL.revokeObjectURL(entry.url);
+          library = library.filter(function (r) { return r.id !== entry.id; });
+          confirmDeleteId = null;
+          setNotice("حُذفت التلاوة من قائمة الجلسة");
+          renderLibrary();
+        }
+      });
+
+      // -------------------------------------------------------- mushaf ----
+      var BASMALA = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ";
+      var MIN_FONT = 24, MAX_FONT = 46;
+      function surahMeta() { return SURAHS_META[mushaf.number - 1] || SURAHS_META[0]; }
+      function ayahCount() { return mushaf.ayahs.length || surahMeta().ayahCount; }
+
+      function updateMushafVisibility() {
+        $("mushaf-body").classList.toggle("hidden", !mushaf.expanded);
+        $("mushaf-show").classList.toggle("hidden", mushaf.expanded);
+      }
+      $("mushaf-show").addEventListener("click", function () {
+        mushaf.expanded = true;
+        updateMushafVisibility();
+      });
+      $("picker-toggle").addEventListener("click", function () {
+        mushaf.pickerOpen = !mushaf.pickerOpen;
+        mushaf.expanded = true;
+        updateMushafVisibility();
+        $("picker").classList.toggle("hidden", !mushaf.pickerOpen);
+        $("picker-toggle").setAttribute("aria-expanded", mushaf.pickerOpen ? "true" : "false");
+        $("picker-chevron").style.transform = mushaf.pickerOpen ? "rotate(180deg)" : "";
+        if (mushaf.pickerOpen) renderPicker();
+      });
+      $("picker-search").addEventListener("input", renderPicker);
+      function renderPicker() {
+        var query = normalizeArabic($("picker-search").value);
+        var visible = !query ? SURAHS_META : SURAHS_META.filter(function (s) {
+          return normalizeArabic(s.name).includes(query) ||
+            String(s.number) === query ||
+            toArabicNumerals(s.number) === $("picker-search").value.trim();
+        });
+        $("picker-body").innerHTML = visible.length === 0
+          ? '<p class="dim" style="padding:24px 0;text-align:center;margin:0">لا سورة تطابق «' + esc($("picker-search").value) + "».</p>"
+          : '<ul class="picker-list" aria-label="قائمة السور">' + visible.map(function (s) {
+              var current = s.number === mushaf.number;
+              return '<li><button type="button" class="surah-item' + (current ? " current" : "") + '" data-surah="' + s.number + '"' +
+                (current ? ' aria-current="true"' : "") +
+                ' aria-label="فتح سورة ' + esc(s.name) + "، " + s.ayahCount + " آية، " + s.revelation + '">' +
+                '<span class="surah-num" aria-hidden="true"><span>' + toArabicNumerals(s.number) + "</span></span>" +
+                '<span style="flex:1;min-width:0"><span class="name font-quran">سورة ' + esc(s.name) + "</span>" +
+                '<span class="meta">' + toArabicNumerals(s.ayahCount) + " آية · " + s.revelation + "</span></span>" +
+                "</button></li>";
+            }).join("") + "</ul>";
+      }
+      $("picker-body").addEventListener("click", function (event) {
+        var btn = event.target.closest("[data-surah]");
+        if (btn) openSurah(Number(btn.getAttribute("data-surah")));
+      });
+
+      function openSurah(number) {
+        if (number < 1 || number > 114) return;
+        mushaf.number = number;
+        mushaf.highlighted = 1;
+        mushaf.pickerOpen = false;
+        mushaf.expanded = true;
+        $("picker").classList.add("hidden");
+        $("picker-toggle").setAttribute("aria-expanded", "false");
+        $("picker-chevron").style.transform = "";
+        $("picker-search").value = "";
+        updateMushafVisibility();
+        loadSurah();
+        renderSticky();
+        window.setTimeout(function () { $("mushaf").scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+      }
+      $("surah-prev").addEventListener("click", function () { openSurah(mushaf.number - 1); });
+      $("surah-next").addEventListener("click", function () { openSurah(mushaf.number + 1); });
+      $("font-dec").addEventListener("click", function () {
+        mushaf.fontSize = Math.max(MIN_FONT, mushaf.fontSize - 2);
+        renderReader();
+      });
+      $("font-inc").addEventListener("click", function () {
+        mushaf.fontSize = Math.min(MAX_FONT, mushaf.fontSize + 2);
+        renderReader();
+      });
+      $("night-toggle").addEventListener("click", function () {
+        mushaf.night = !mushaf.night;
+        renderReader();
+      });
+      function goToAyah(ayah, scroll) {
+        mushaf.highlighted = Math.min(Math.max(1, ayah), Math.max(1, ayahCount()));
+        renderReaderMeta();
+        document.querySelectorAll("[data-ayah]").forEach(function (node) {
+          var current = Number(node.getAttribute("data-ayah")) === mushaf.highlighted;
+          node.classList.toggle("current", current);
+          node.setAttribute("aria-pressed", current ? "true" : "false");
+        });
+        updateAyahNav();
+        renderSticky();
+        if (scroll !== false) {
+          window.setTimeout(function () {
+            var node = document.querySelector('[data-ayah="' + mushaf.highlighted + '"]');
+            if (node) node.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 30);
+        }
+      }
+      $("ayah-prev").addEventListener("click", function () { goToAyah(mushaf.highlighted - 1); });
+      $("ayah-next").addEventListener("click", function () { goToAyah(mushaf.highlighted + 1); });
+      function updateAyahNav() {
+        $("ayah-prev").disabled = mushaf.highlighted <= 1;
+        $("ayah-next").disabled = mushaf.highlighted >= ayahCount();
+      }
+      $("reader-content").addEventListener("click", function (event) {
+        var retry = event.target.closest("[data-reader-retry]");
+        if (retry) { loadSurah(true); return; }
+        var node = event.target.closest("[data-ayah]");
+        if (node) goToAyah(Number(node.getAttribute("data-ayah")), false);
+      });
+      $("reader-content").addEventListener("keydown", function (event) {
+        var node = event.target.closest ? event.target.closest("[data-ayah]") : null;
+        if (node && (event.key === "Enter" || event.key === " ")) {
+          event.preventDefault();
+          goToAyah(Number(node.getAttribute("data-ayah")), false);
+        }
+      });
+
+      function renderReaderMeta() {
+        var meta = surahMeta();
+        $("reader-surah-name").textContent = "سُورَةُ " + meta.name;
+        $("reader-surah-meta").textContent =
+          meta.revelation + " · " + toArabicNumerals(meta.ayahCount) + " آية · الآية " +
+          toArabicNumerals(Math.min(mushaf.highlighted, ayahCount())) + " من " + toArabicNumerals(ayahCount());
+        $("surah-prev").disabled = mushaf.number <= 1;
+        $("surah-next").disabled = mushaf.number >= 114;
+      }
+      function renderReader() {
+        renderReaderMeta();
+        $("reader-page").classList.toggle("night", mushaf.night);
+        $("night-toggle").classList.toggle("on", mushaf.night);
+        $("night-toggle").setAttribute("aria-pressed", mushaf.night ? "true" : "false");
+        $("night-toggle").setAttribute("aria-label", mushaf.night ? "الوضع النهاري للمصحف" : "الوضع الليلي للمصحف");
+        $("night-icon").innerHTML = icon(mushaf.night ? "sun" : "moon");
+        $("font-dec").disabled = mushaf.fontSize <= MIN_FONT;
+        $("font-inc").disabled = mushaf.fontSize >= MAX_FONT;
+        var meta = surahMeta();
+        var content = $("reader-content");
+        if (mushaf.loading) {
+          content.innerHTML = '<p class="reader-empty" style="opacity:0.75">جارٍ جلب نص سورة ' + esc(meta.name) + "…</p>";
+        } else if (mushaf.error) {
+          content.innerHTML = '<div class="reader-empty"><p style="opacity:0.8;margin:0">تعذّر جلب نص السورة الآن. تحقق من الاتصال وحاول مرة أخرى.</p>' +
+            '<button type="button" class="pill-btn gold-border" data-reader-retry style="margin-top:16px">إعادة المحاولة</button></div>';
+        } else {
+          var html = "";
+          if (mushaf.number !== 1 && mushaf.number !== 9) {
+            html += '<p class="basmala-line font-quran" style="font-size:' + Math.round(mushaf.fontSize * 0.85) + 'px">' + BASMALA + "</p>";
+          }
+          html += '<p class="ayahs font-quran" style="font-size:' + mushaf.fontSize + 'px;line-height:2.15">' +
+            mushaf.ayahs.map(function (ayah) {
+              var current = ayah.numberInSurah === mushaf.highlighted;
+              return '<span class="ayah' + (current ? " current" : "") + '" data-ayah="' + ayah.numberInSurah +
+                '" role="button" tabindex="0" aria-pressed="' + current + '" aria-label="الآية ' +
+                ayah.numberInSurah + " من سورة " + esc(meta.name) + '">' +
+                esc(ayah.text) + ' <span class="num" aria-hidden="true" style="font-size:' +
+                Math.max(18, mushaf.fontSize - 6) + 'px">﴿' + toArabicNumerals(ayah.numberInSurah) + "﴾" +
+                (ayah.sajda ? " ۩" : "") + "</span> </span>";
+            }).join("") + "</p>" +
+            '<p class="sadaq font-quran">صَدَقَ ٱللَّهُ ٱلْعَظِيمُ</p>';
+          content.innerHTML = html;
+        }
+        updateAyahNav();
+      }
+
+      async function loadSurah(force) {
+        var number = mushaf.number;
+        if (!force && mushaf.cache.has(number)) {
+          mushaf.ayahs = mushaf.cache.get(number);
+          mushaf.loading = false;
+          mushaf.error = false;
+          renderReader();
+          return;
+        }
+        mushaf.loading = true;
+        mushaf.error = false;
+        mushaf.ayahs = [];
+        renderReader();
+        try {
+          var response = await fetch("https://api.alquran.cloud/v1/surah/" + number + "/quran-uthmani");
+          if (!response.ok) throw new Error("upstream " + response.status);
+          var payload = await response.json();
+          var data = payload && payload.data;
+          if (!data || !Array.isArray(data.ayahs) || data.ayahs.length === 0) throw new Error("bad payload");
+          var ayahs = data.ayahs.map(function (raw, index) {
+            var text = typeof raw.text === "string" ? raw.text.replace(/^﻿/, "") : "";
+            if (index === 0 && number !== 1 && number !== 9) {
+              text = text.replace(/^بِسْمِ\s+\S+\s+\S+\s+\S+\s+/, "");
+            }
+            return {
+              numberInSurah: typeof raw.numberInSurah === "number" ? raw.numberInSurah : index + 1,
+              text: text,
+              sajda: raw.sajda !== false && raw.sajda != null,
+            };
+          });
+          if (ayahs.some(function (a) { return !a.text; })) throw new Error("empty ayah");
+          mushaf.cache.set(number, ayahs);
+          if (mushaf.number !== number) return;
+          mushaf.ayahs = ayahs;
+          mushaf.loading = false;
+          renderReader();
+        } catch (e) {
+          if (mushaf.number !== number) return;
+          mushaf.loading = false;
+          mushaf.error = true;
+          renderReader();
+        }
+      }
+
+      // ---------------------------------------------------- sticky bar ----
+      function renderSticky() {
+        var bar = $("sticky-bar");
+        bar.classList.toggle("hidden", phase === "editing");
+        if (phase === "editing") return;
+        var meta = surahMeta();
+        var pill = $("sticky-pill");
+        if (isRecording()) {
+          pill.innerHTML =
+            '<span class="rec-dot' + (phase === "recording" ? " live" : " paused") + '" aria-hidden="true"></span>' +
+            '<span id="sticky-time" dir="ltr" class="sticky-time" aria-label="مدة التسجيل ' + formatDuration(elapsedMs / 1000) + '">' + formatDuration(elapsedMs / 1000) + "</span>" +
+            '<button type="button" class="sticky-next" data-sticky="next" ' + (mushaf.highlighted >= ayahCount() ? "disabled" : "") + ">الآية التالية" + icon("chevron-left") + "</button>" +
+            '<button type="button" class="sticky-icon" data-sticky="pause" aria-label="' +
+              (phase === "recording" ? "إيقاف مؤقت" : "استئناف التسجيل") + '">' +
+              icon(phase === "recording" ? "pause" : "play") + "</button>" +
+            '<button type="button" class="sticky-icon stop" data-sticky="stop" aria-label="إنهاء التسجيل والانتقال إلى التحسين">' + icon("square") + "</button>" +
+            '<button type="button" class="sticky-icon cancel" data-sticky="cancel" aria-label="إلغاء التسجيل">' + icon("trash-2") + "</button>";
+        } else {
+          pill.innerHTML =
+            '<span class="sticky-surah font-quran">سورة ' + esc(meta.name) +
+              (mushaf.highlighted > 1 ? '<span class="from">من الآية ' + toArabicNumerals(mushaf.highlighted) + "</span>" : "") +
+            "</span>" +
+            (starting
+              ? '<button type="button" class="sticky-icon cancel" data-sticky="cancel-start" aria-label="إلغاء انتظار الميكروفون">' + icon("x") + "</button>"
+              : "") +
+            '<button type="button" class="sticky-record" data-sticky="start" ' + (starting ? "disabled" : "") +
+              ' aria-busy="' + starting + '" aria-label="' + (starting ? "جارٍ فتح الميكروفون" : "بدء تسجيل سورة " + esc(meta.name)) + '">' +
+              icon(starting ? "loader-circle" : "mic", starting ? "spin" : "") +
+              (starting ? "جارٍ فتح الميكروفون…" : "سجّل تلاوتك") + "</button>";
+        }
+      }
+      $("sticky-pill").addEventListener("click", function (event) {
+        var btn = event.target.closest("[data-sticky]");
+        if (!btn) return;
+        var action = btn.getAttribute("data-sticky");
+        if (action === "start") startRecording();
+        else if (action === "cancel-start") cancelStarting();
+        else if (action === "next") goToAyah(mushaf.highlighted + 1);
+        else if (action === "pause") phase === "recording" ? pauseRecording() : resumeRecording();
+        else if (action === "stop") stopRecording();
+        else if (action === "cancel") cancelRecording();
+      });
+
+      window.addEventListener("beforeunload", function (event) {
+        if (isRecording() || phase === "editing") {
+          event.preventDefault();
+          event.returnValue = "";
+        }
+      });
+
+      // ---------------------------------------------------------- init ----
+      buildMeter();
+      buildPresets();
+      buildSliders("live-sliders", LIVE_FIELDS, " أثناء التسجيل");
+      buildSliders("editor-sliders", EDITOR_FIELDS, "");
+      $("surah-list").innerHTML = SURAHS.map(function (name) {
+        return '<option value="' + esc(name) + '" label="سورة ' + esc(name) + '"></option>';
+      }).join("");
+      updateSettingsUI();
+      updateMonitorUI();
+      updateTimer();
+      renderRecordControls();
+      renderMicError();
+      renderMicCheck();
+      renderLibrary();
+      updateMushafVisibility();
+      loadSurah();
+      renderSticky();
+    </script>
+  </body>
+</html>
